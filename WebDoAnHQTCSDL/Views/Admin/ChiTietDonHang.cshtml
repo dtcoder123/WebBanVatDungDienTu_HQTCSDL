@@ -1,0 +1,140 @@
+﻿@model WebDoAnHQTCSDL.Models.DonHang
+
+@{
+    ViewBag.Title = "Chi Tiết Đơn Hàng " + Model.MaDonHang;
+    Layout = "~/Views/Shared/_LayoutPageAdmin.cshtml";
+    // Lấy TrangThaiHienTai từ ViewBag (đã được định nghĩa trong Controller)
+    string trangThaiHienTai = ViewBag.TrangThaiHienTai ?? "Không rõ";
+}
+
+<h2 class="mb-4">Thông Tin Chi Tiết Đơn Hàng #@Model.MaDonHang</h2>
+<p>
+    <a href="@Url.Action("DonHangDangCho")" class="btn btn-outline-secondary">
+        &lt; Quay lại Danh sách Đơn hàng
+    </a>
+    <a href="@Url.Action("QuanLyTatCaDonHang")" class="btn btn-outline-info">
+        Quản Lý Tất Cả Đơn Hàng
+    </a>
+</p>
+<hr />
+
+@if (TempData["ThongBaoThanhCong"] != null)
+{
+    <div class="alert alert-success">@TempData["ThongBaoThanhCong"]</div>
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                THÔNG TIN CHUNG
+            </div>
+            <div class="card-body">
+                <dl class="dl-horizontal">
+                    <dt>Ngày Đặt:</dt>
+                    <dd>@(Model.NgayDat.HasValue ? Model.NgayDat.Value.ToString("dd/MM/yyyy HH:mm") : "N/A")</dd>
+
+                    <dt>Khách Hàng:</dt>
+                    <dd>
+                        @if (Model.KhachHang != null)
+                        {
+                            <strong>@Model.KhachHang.HoTen</strong> <small>(@Model.KhachHang.TaiKhoan)</small>
+                        }
+                        else
+                        {
+                            <span class="text-danger">Khách Vãng Lai</span>
+                        }
+                    </dd>
+                    
+                    <dt>Tên Người Nhận:</dt>
+                    <dd><strong>@Model.KhachHang.HoTen</strong></dd>
+
+                    <dt>Điện Thoại Nhận:</dt>
+                    <dd>@Model.KhachHang.DienThoai</dd>
+                    
+                    <dt>Địa Chỉ Giao:</dt>
+                    <dd>@Model.KhachHang.DiaChi</dd>
+
+                    <dt>Phương Thức TT:</dt>
+                    <dd>@Model.PhuongThucThanhToan</dd>
+                    
+                    <dt>Đã Thanh Toán:</dt>
+                    <dd>@(Model.TrangThaiThanhToan == true ? "Đã Thanh Toán" : "Chưa Thanh Toán")</dd>
+
+                    <dt>Ghi Chú:</dt>
+                    <dd>@(string.IsNullOrEmpty(Model.GhiChu) ? "Không có" : Model.GhiChu)</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header bg-warning">
+                TRẠNG THÁI & THAO TÁC
+            </div>
+            <div class="card-body">
+                <h4 class="text-danger">
+                    @trangThaiHienTai
+                </h4>
+
+                @using (Html.BeginForm("CapNhatTrangThai", "Admin", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.Hidden("maDH", Model.MaDonHang)
+
+                    <div class="form-group mt-3">
+                        <label>Cập nhật trạng thái:</label>
+                        <select name="trangThaiMoi" class="form-control">
+                            @* Lấy TrangThaiMap từ ViewBag để tạo Options động *@
+                            @foreach (var pair in ViewBag.TrangThaiMap)
+                            {
+                                <option value="@pair.Key" @((Model.TrangThaiDonHang == pair.Key) ? "selected" : "")>
+                                    @pair.Key - @pair.Value
+                                </option>
+                            }
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-success mt-2">
+                        Lưu Trạng Thái Mới
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3>Chi Tiết Sản Phẩm</h3>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Mã SP</th>
+            <th>Tên Sản Phẩm</th>
+            <th>Số Lượng</th>
+            <th>Đơn Giá</th>
+            <th>Thành Tiền</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.ChiTietDonHang)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.MaSanPham)</td>
+                <td>
+                    @* Lấy tên sản phẩm từ đối tượng SanPham đã Include *@
+                    @(item.SanPham != null ? item.SanPham.TenSanPham : "Không tìm thấy SP")
+                </td>
+                <td>@Html.DisplayFor(modelItem => item.SoLuong)</td>
+                <td>@string.Format("{0:N0} VNĐ", item.DonGia)</td>
+                <td>@string.Format("{0:N0} VNĐ", item.ThanhTien)</td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="4" class="text-right"><strong>TỔNG THANH TOÁN:</strong></td>
+            <td><strong>@string.Format("{0:N0} VNĐ", Model.TongTien)</strong></td>
+        </tr>
+    </tfoot>
+</table>

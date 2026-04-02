@@ -1,0 +1,173 @@
+﻿
+@{
+    ViewBag.Title = "Thống Kê & Báo Cáo";
+    Layout = "~/Views/Shared/_LayoutPageAdmin.cshtml";
+    // Ép kiểu các đối tượng Result (Đảm bảo tên Result Class trong Model là chính xác)
+    // Ép kiểu các đối tượng Result
+    var thongKeDoanhThu = ViewBag.ThongKeDoanhThu as List<WebDoAnHQTCSDL.Models.sp_ThongKeDoanhThuThang_Result>;
+    var sanPhamBanChay = ViewBag.SanPhamBanChay as List<WebDoAnHQTCSDL.Models.fn_SanPhamBanChayNhat_Result>;
+
+    // SỬA LỖI ÉP KIỂU: Dùng Convert.ToDecimal hoặc ép kiểu an toàn (as decimal? ?? 0)
+    // Tôi sẽ dùng cách an toàn để xử lý ViewBags.
+    decimal tongDoanhThu = (ViewBag.TongDoanhThu as decimal?) ?? 0M;
+
+    // Lưu ý: ViewBag.TongDonHang và ViewBag.TongSoThang đã được đặt là int trong Controller.
+    int tongDonHang = ViewBag.TongDonHang ?? 0;
+}
+
+<style>
+    .kpi-card {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+        .kpi-card h4 {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .kpi-card .kpi-value {
+            font-size: 30px;
+            font-weight: bold;
+            color: #28a745; /* Màu xanh lá cho thành công */
+        }
+
+    .chart-container {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+    }
+
+    .table-responsive {
+        background: #fff;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+</style>
+
+<div class="container-fluid">
+    <h2>📊 @ViewBag.Title</h2>
+    <hr />
+
+    @if (TempData["ThongBaoLoi"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ThongBaoLoi"]</div>
+    }
+
+    @* --- KHỐI KPI TỔNG QUAN --- *@
+    <div class="row">
+        <div class="col-md-4">
+            <div class="kpi-card">
+                <h4>Tổng Doanh Thu Đã Ghi Nhận</h4>
+                <div class="kpi-value text-primary">@string.Format("{0:N0}₫", tongDoanhThu)</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="kpi-card">
+                <h4>Tổng Số Đơn Hàng</h4>
+                <div class="kpi-value text-info">@ViewBag.TongDonHang</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="kpi-card">
+                <h4>Tháng Hoạt Động Gần Nhất</h4>
+                <div class="kpi-value text-secondary">@ViewBag.TongSoThang</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        @* --- BIỂU ĐỒ DOANH THU THEO THÁNG --- *@
+        <div class="col-md-7">
+            <div class="chart-container">
+                <h3>📈 Doanh Thu Theo Tháng</h3>
+                @if (thongKeDoanhThu != null && thongKeDoanhThu.Any())
+                {
+                    @* Sử dụng Biểu đồ (Ví dụ: dùng Chart.js hoặc Razor Chart Helper)
+            Đây là khối giả định để hiển thị dữ liệu
+                    *@
+                    <div style="height: 300px; line-height: 300px; text-align: center; border: 1px dashed #ccc;">
+                        **BIỂU ĐỒ SẼ ĐƯỢC VẼ Ở ĐÂY**
+                        <br />(Dữ liệu: @thongKeDoanhThu.Count tháng)
+                    </div>
+                }
+                else
+                {
+                    <p class="text-warning">Không có dữ liệu thống kê doanh thu.</p>
+                }
+
+                @* Bảng chi tiết Doanh thu *@
+                <h4 class="mt-4">Chi tiết Doanh Thu</h4>
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Tháng</th>
+                                @* <th>Năm</th> <- Xóa cột này vì SP không trả về *@
+                                <th>Tổng Doanh Thu</th>
+                                <th>Số Đơn Hàng</th> @* Thêm cột này nếu bạn muốn hiển thị SO_DON_HANG *@
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (thongKeDoanhThu != null)
+                            {
+                                foreach (var item in thongKeDoanhThu)
+                                {
+                                    <tr>
+                                        <td>@item.THANG</td>
+                                        <td>@string.Format("{0:N0}₫", item.DOANH_THU)</td> 
+                                        <td>@item.SO_DON_HANG</td> @* Thêm: Số đơn hàng theo tháng *@
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        @* --- SẢN PHẨM BÁN CHẠY NHẤT --- *@
+        <div class="col-md-5">
+            <div class="chart-container">
+                <h3>🔥 Sản Phẩm Bán Chạy Nhất</h3>
+                @if (sanPhamBanChay != null && sanPhamBanChay.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Tên Sản Phẩm</th>
+                                    <th>Tổng Số Lượng</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{ var index = 1; }
+                                @foreach (var item in sanPhamBanChay)
+                                {
+                                    <tr>
+                                        <td>@(index++)</td>
+                                        <td>@item.TenSanPham</td>
+                                        <td>@item.TongSoLuongBan</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-warning">Không có dữ liệu sản phẩm bán chạy nhất.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

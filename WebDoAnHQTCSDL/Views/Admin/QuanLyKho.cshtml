@@ -1,0 +1,172 @@
+﻿@model IEnumerable<WebDoAnHQTCSDL.Models.SanPham>
+@using WebDoAnHQTCSDL.Models
+
+@{
+    ViewBag.Title = "Tra Cứu Tồn Kho";
+    Layout = "~/Views/Shared/_LayoutPageNhanVien.cshtml";
+
+    // --- GIỮ NGUYÊN LOGIC GIẢ LẬP TỒN KHO CỦA BẠN ---
+    var mockBranches = new List<ChiNhanh>
+    {
+        new ChiNhanh { MaCN = 1, TenChiNhanh = "Chi nhánh Trung tâm (Q.1)", DiaChi = "123 Quận 1" },
+        new ChiNhanh { MaCN = 2, TenChiNhanh = "Chi nhánh Thủ Đức", DiaChi = "456 Thủ Đức" }
+    };
+
+    Func<WebDoAnHQTCSDL.Models.SanPham, List<TonKhoChiNhanh>> getMockStocks = (sanPham) =>
+    {
+        int totalStock = sanPham.TotalStock;
+        int totalOrdered = sanPham.TotalOrdered;
+        int stockCN1 = (int)Math.Ceiling(totalStock * 0.6);
+        int stockCN2 = totalStock - stockCN1;
+        int orderedCN1 = (int)Math.Ceiling(totalOrdered * 0.8);
+        int orderedCN2 = totalOrdered - orderedCN1;
+
+        return new List<TonKhoChiNhanh>
+        {
+            new TonKhoChiNhanh { MaSanPham = sanPham.MaSanPham, MaCN = 1, SoLuongTon = stockCN1, SoLuongDat = orderedCN1, ChiNhanh = mockBranches.First(c => c.MaCN == 1) },
+            new TonKhoChiNhanh { MaSanPham = sanPham.MaSanPham, MaCN = 2, SoLuongTon = stockCN2, SoLuongDat = orderedCN2, ChiNhanh = mockBranches.First(c => c.MaCN == 2) }
+        };
+    };
+}
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 text-primary"><i class="bi bi-box-seam-fill"></i> Tra Cứu Kho Hàng</h5>
+    </div>
+
+    <div class="card-body p-0">
+        @using (Html.BeginForm("QuanLyKho", "NhanVien", FormMethod.Get, new { @class = "p-3 border-bottom bg-light" }))
+        {
+            <div class="row g-2">
+                <div class="col-md-4">
+                    <input type="text" name="searchTerm" class="form-control form-control-sm" placeholder="Tìm theo Mã/Tên hàng..." value="@ViewBag.SearchTerm" />
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary btn-sm w-100"><i class="bi bi-search"></i> Tìm kiếm</button>
+                </div>
+                <div class="col-md-2">
+                    @Html.ActionLink("Xóa lọc", "QuanLyKho", "NhanVien", null, new { @class = "btn btn-outline-secondary btn-sm w-100" })
+                </div>
+            </div>
+        }
+
+        @* Hiển thị thông báo (Thành công/Lỗi) *@
+        @if (TempData["ThongBaoThanhCong"] != null)
+        {
+            <div class="alert alert-success p-2 mx-3 mt-2">@TempData["ThongBaoThanhCong"]</div>
+        }
+        @if (TempData["ThongBaoLoi"] != null)
+        {
+            <div class="alert alert-danger p-2 mx-3 mt-2">@TempData["ThongBaoLoi"]</div>
+        }
+
+        <table class="table table-striped table-hover mb-0">
+            <thead>
+                <tr>
+                    <th style="width: 20px;"></th>
+                    <th>Mã SP</th>
+                    <th>Tên hàng</th>
+                    <th>Giá bán</th>
+                    <th class="text-center">Tồn kho <i class="bi bi-box-fill"></i></th>
+                    <th class="text-center">Đặt hàng <i class="bi bi-cart-fill"></i></th>
+                    <th class="text-center" style="width: 100px;">Hành động</th>
+                    <th class="text-center" style="width: 250px;">Thao tác Kho</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    var currentMockStocks = getMockStocks(item);
+                    <tr class="product-row" data-product-id="@item.MaSanPham">
+                        <td class="text-center">
+                            <a href="#" class="toggle-detail text-decoration-none text-primary" data-id="@item.MaSanPham">
+                                <i class="bi bi-caret-right-fill"></i>
+                            </a>
+                        </td>
+                        <td>@Html.DisplayFor(modelItem => item.MaSanPham)</td>
+                        <td class="fw-bold text-primary">@item.TenSanPham</td>
+                        <td>@string.Format("{0:N0}", item.GiaBan) VNĐ</td>
+                        <td class="text-center fw-bold text-success">@item.TotalStock</td>
+                        <td class="text-center fw-bold text-warning">@item.TotalOrdered</td>
+
+                        <td class="text-center p-1">
+                            <a href="@Url.Action("Edit", "Product", new { id = item.MaSanPham })" class="btn btn-sm btn-outline-primary" title="Chỉnh sửa thông tin sản phẩm">
+                                <i class="bi bi-pencil"></i> Sửa
+                            </a>
+                        </td>
+
+                        @* CỘT THAO TÁC NHẬP/XUẤT KHO *@
+                        <td class="p-1">
+                            <div class="d-flex flex-column gap-1">
+
+                                @* FORM NHẬP KHO *@
+                                @using (Html.BeginForm("NhapKhoTrucTiep", "Admin", FormMethod.Post, new { @class = "d-flex justify-content-end" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    @Html.Hidden("maSP", item.MaSanPham)
+                                    <input type="number" name="soLuongNhap" value="1" min="1" class="form-control form-control-sm me-1" style="width: 70px;" required />
+                                    <button type="submit" class="btn btn-sm btn-outline-success" title="Nhập hàng vào kho"><i class="bi bi-plus-lg"></i> Nhập</button>
+                                }
+
+                                @* FORM XUẤT KHO *@
+                                @using (Html.BeginForm("XuatKhoTrucTiep", "Admin", FormMethod.Post, new { @class = "d-flex justify-content-end" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    @Html.Hidden("maSP", item.MaSanPham)
+                                    <input type="number" name="soLuongXuat" value="1" min="1" class="form-control form-control-sm me-1" style="width: 70px;" required />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Xuất hàng (hàng hỏng/khác) khỏi kho"><i class="bi bi-dash-lg"></i> Xuất</button>
+                                }
+
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr class="stock-detail-row" id="detail-@item.MaSanPham" style="display: none;">
+                        <td colspan="8">
+                            <div class="p-3 bg-light border-start border-primary border-3 ms-2">
+                                <h6><i class="bi bi-geo-alt-fill"></i> Chi tiết Tồn kho tại Chi nhánh:</h6>
+                                <table class="table table-sm table-bordered bg-white">
+                                    <thead><tr><th>Chi nhánh</th><th>Tồn kho khả dụng</th><th>Đang đặt</th></tr></thead>
+                                    <tbody>
+                                        @if (currentMockStocks.Any())
+                                        {
+                                            foreach (var stock in currentMockStocks)
+                                            {
+                                                <tr>
+                                                    <td><b>@stock.ChiNhanh.TenChiNhanh</b></td>
+                                                    <td class="text-center">@stock.SoLuongTon</td>
+                                                    <td class="text-center">@stock.SoLuongDat</td>
+                                                </tr>
+                                            }
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            $('.product-row .toggle-detail').click(function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const productId = $(this).data('id');
+                const detailRow = $('#detail-' + productId);
+                const icon = $(this).find('i');
+                detailRow.toggle(200, function () {
+                    if ($(this).is(':visible')) {
+                        icon.removeClass('bi-caret-right-fill').addClass('bi-caret-down-fill');
+                    } else {
+                        icon.removeClass('bi-caret-down-fill').addClass('bi-caret-right-fill');
+                    }
+                });
+            });
+        });
+    </script>
+}

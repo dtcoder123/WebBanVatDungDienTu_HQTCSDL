@@ -1,0 +1,264 @@
+﻿@model dynamic
+@using System.Web.Helpers 
+
+@{
+    ViewBag.Title = "Thống Kê & Báo Cáo";
+    Layout = "~/Views/Shared/_LayoutPageNhanVien.cshtml";
+
+    // Ép kiểu an toàn dữ liệu thống kê từ Controller
+    var thongKeDoanhThu = ViewBag.ThongKeDoanhThu as List<WebDoAnHQTCSDL.Models.sp_ThongKeDoanhThuThang_Result>;
+
+    // Ép kiểu KPI
+    decimal tongDoanhThu = (ViewBag.TongDoanhThu as decimal?) ?? 0M;
+    int tongDonHang = ViewBag.TongDonHang ?? 0;
+    int tongSoThang = ViewBag.TongSoThang ?? 0;
+
+    // Chuẩn bị dữ liệu JSON cho JavaScript
+    string jsonThongKe;
+    if (thongKeDoanhThu != null && thongKeDoanhThu.Any())
+    {
+        // Sử dụng Json.Encode từ System.Web.Helpers
+        jsonThongKe = Json.Encode(thongKeDoanhThu);
+    }
+    else
+    {
+        jsonThongKe = "[]";
+    }
+}
+
+<style>
+    /* CSS cho các thẻ KPI */
+    .kpi-card {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        margin-bottom: 20px;
+        transition: transform 0.2s;
+    }
+
+        .kpi-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .kpi-card h4 {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .kpi-card .kpi-value {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+    /* CSS cho khối Biểu đồ và Bảng */
+    .chart-container {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+    }
+
+    .chart-wrapper {
+        min-height: 350px; /* Đảm bảo biểu đồ có đủ không gian */
+    }
+
+    .table-responsive {
+        padding: 0;
+        box-shadow: none;
+    }
+</style>
+
+<div class="container-fluid">
+    <h2 class="mb-4">📊 @ViewBag.Title</h2>
+    <hr />
+
+    @if (TempData["ThongBaoLoi"] != null)
+    {
+        <div class="alert alert-danger">@TempData["ThongBaoLoi"]</div>
+    }
+
+    @* --- KHỐI KPI TỔNG QUAN --- *@
+    <div class="row">
+        <div class="col-md-4">
+            <div class="kpi-card">
+                <h4>Tổng Doanh Thu Đã Ghi Nhận</h4>
+                <div class="kpi-value text-primary">@string.Format("{0:N0}₫", tongDoanhThu)</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="kpi-card">
+                <h4>Tổng Số Đơn Hàng</h4>
+                <div class="kpi-value text-info">@string.Format("{0:N0}", tongDonHang)</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="kpi-card">
+                <h4>Số Tháng Hoạt Động (Dữ liệu)</h4>
+                <div class="kpi-value text-secondary">@tongSoThang</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        @* --- CỘT 1: BIỂU ĐỒ DOANH THU THEO THÁNG (7/12) --- *@
+        <div class="col-md-7">
+            <div class="chart-container">
+                <h3 class="mb-4">📈 Biến Động Doanh Thu Theo Tháng</h3>
+                @if (thongKeDoanhThu != null && thongKeDoanhThu.Any())
+                {
+                    <div class="chart-wrapper">
+                        <canvas id="doanhThuChart"></canvas>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-warning text-center p-3">Không có dữ liệu thống kê doanh thu để vẽ biểu đồ.</p>
+                }
+            </div>
+        </div>
+
+        @* --- CỘT 2: BẢNG CHI TIẾT DOANH THU (5/12) --- *@
+        <div class="col-md-5">
+            <div class="chart-container">
+                <h3 class="mb-4">📋 Chi tiết Doanh Thu</h3>
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Tháng</th>
+                                <th>Tổng Doanh Thu</th>
+                                <th>Số Đơn Hàng</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (thongKeDoanhThu != null)
+                            {
+                                foreach (var item in thongKeDoanhThu.OrderByDescending(i => i.THANG))
+                                {
+                                    <tr>
+                                        <td><span class="badge bg-primary">Tháng @item.THANG</span></td>
+                                        <td class="fw-bold text-success">@string.Format("{0:N0}₫", item.DOANH_THU)</td>
+                                        <td class="text-center">@item.SO_DON_HANG</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr><td colspan="3" class="text-center text-muted">Không có dữ liệu chi tiết doanh thu.</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    @* CDN Chart.js (Phiên bản 4) - Vẫn giữ, nhưng lưu ý có thể cần bản Chart.js cũ hơn nếu cần hỗ trợ IE8 *@
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+    // Hàm định dạng tiền tệ thủ công (Tương thích IE)
+    function formatCurrency(number) {
+        var value = number.toFixed(0).replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1,');
+        return value + '₫';
+    }
+
+    // Hàm định dạng số rút gọn (Tương thích IE)
+    function formatShortNumber(value) {
+        if (value >= 1000000) {
+            return (value / 1000000).toFixed(1).replace(/(\.0+|0+)$/, '') + ' Tr';
+        }
+        return value.toFixed(0).replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1,');
+    }
+
+    $(document).ready(function () {
+        // Kiểm tra xem dữ liệu có tồn tại không
+        var dataExists = @(thongKeDoanhThu != null && thongKeDoanhThu.Any() ? "true" : "false");
+
+        if (dataExists) {
+            // 1. Chuyển dữ liệu Razor sang JavaScript
+            // Sử dụng JSON.parse và Html.Raw đã được chuẩn bị, đây là cách chuẩn nhất.
+            var dataRaw = '@Html.Raw(jsonThongKe)';
+               var thongKeDoanhThu = JSON.parse('@Html.Raw(jsonThongKe)');
+
+                // 2. Chuẩn bị dữ liệu cho Chart.js
+                // Sử dụng vòng lặp for truyền thống để đảm bảo tương thích với IE cũ (thay thế .map())
+                var labels = [];
+                var doanhThuData = [];
+
+                for (var i = 0; i < thongKeDoanhThu.length; i++) {
+                    var item = thongKeDoanhThu[i];
+                    labels.push('T' + item.THANG);
+                    doanhThuData.push(item.DOANH_THU);
+                }
+
+                // 3. Khởi tạo biểu đồ
+                const ctx = document.getElementById('doanhThuChart');
+
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Doanh Thu (VNĐ)',
+                            data: doanhThuData,
+                            backgroundColor: 'rgba(40, 167, 69, 0.7)',
+                            borderColor: 'rgba(40, 167, 69, 1)',
+                            borderWidth: 1,
+                            borderRadius: 5,
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false,
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    // Định dạng tooltip sử dụng hàm thủ công
+                                    label: function (context) {
+                                        var label = 'Doanh Thu: ';
+                                        if (context.parsed.y !== null) {
+                                            label += formatCurrency(context.parsed.y);
+                                        }
+                                        return label;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    text: 'Doanh Thu (Triệu VND)',
+                                    font: { weight: 'bold' }
+                                },
+                                // Định dạng trục Y sử dụng hàm thủ công
+                                ticks: {
+                                    callback: function(value, index, ticks) {
+                                        return formatShortNumber(value);
+                                    }
+                                }
+                            },
+                            x: {
+                                title: {
+                                    display: true,
+                                    text: 'Tháng',
+                                    font: { weight: 'bold' }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+}

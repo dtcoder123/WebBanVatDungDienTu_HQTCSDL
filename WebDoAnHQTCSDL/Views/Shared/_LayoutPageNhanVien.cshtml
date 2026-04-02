@@ -1,0 +1,276 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - Quản Trị Hệ Thống Điện Máy Xanh</title>
+
+    @* Sử dụng Inter font cho giao diện hiện đại *@
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-blue: #288ad6;
+            --light-blue: #3b9ee8;
+            --hover-blue: #1a6fb8;
+            --admin-sidebar-bg: #ffffff; /* Đổi màu nền sidebar thành trắng */
+            --admin-nav-hover: #e0f2ff; /* Màu hover nhẹ nhàng */
+            --content-bg: #f4f7f9; /* Màu nền cho khu vực nội dung chính */
+            --shadow-light: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--content-bg); /* Áp dụng màu nền cho body */
+        }
+
+        /* 1. Thanh Navbar Chính (Admin) */
+        .custom-navbar {
+            background-color: var(--primary-blue) !important;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1030; /* Đảm bảo navbar luôn ở trên */
+        }
+
+            .custom-navbar .navbar-brand {
+                color: white !important;
+                font-weight: 700; /* Dày hơn */
+                letter-spacing: 0.5px;
+            }
+
+            .custom-navbar .nav-link {
+                color: white !important;
+                font-weight: 500;
+                padding: 0.5rem 1rem; /* Tăng padding */
+                transition: background-color 0.2s;
+            }
+
+                .custom-navbar .nav-link:hover,
+                .custom-navbar .nav-link.active {
+                    background-color: var(--hover-blue);
+                    border-radius: 5px;
+                }
+
+        /* 2. Sidebar Admin */
+        .admin-sidebar {
+            background-color: var(--admin-sidebar-bg);
+            border-right: 1px solid #e9ecef;
+            padding: 0; /* Loại bỏ padding ngoài, dùng padding trong list-group */
+            min-height: calc(100vh - 65px); /* Chiều cao tối thiểu = view height - chiều cao navbar */
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05); /* Thêm bóng mờ */
+            position: sticky;
+            top: 0;
+        }
+
+        .sidebar-content {
+            padding: 15px;
+        }
+
+        .list-group-item.admin-nav-item {
+            border: none;
+            border-radius: 8px; /* Bo góc nhiều hơn */
+            margin-bottom: 8px; /* Tăng khoảng cách giữa các mục */
+            padding: 12px 15px;
+            font-weight: 500;
+            color: #495057; /* Màu chữ mặc định tối hơn */
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+            .list-group-item.admin-nav-item.active {
+                background-color: var(--primary-blue) !important;
+                color: white !important;
+                box-shadow: 0 2px 4px rgba(40, 138, 214, 0.3); /* Bóng cho mục active */
+            }
+
+            .list-group-item.admin-nav-item:hover {
+                background-color: var(--admin-nav-hover);
+                color: var(--primary-blue);
+            }
+
+        .text-uppercase.text-muted {
+            font-size: 0.8rem;
+            color: #6c757d !important;
+            margin-top: 20px !important;
+            margin-bottom: 10px !important;
+            border-bottom: 1px solid #e9ecef;
+            padding-bottom: 5px;
+        }
+
+        /* Khu vực Nội dung chính */
+        .main-content-area {
+            padding: 20px 30px;
+            background-color: #ffffff; /* Nền trắng cho nội dung */
+            min-height: calc(100vh - 65px - 40px); /* Đảm bảo nội dung có chiều cao phù hợp */
+            border-radius: 8px;
+            box-shadow: var(--shadow-light);
+        }
+
+        /* 3. Footer */
+        .footer {
+            background-color: #343a40; /* Đổi màu Footer tối hơn */
+            color: #adb5bd;
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px; /* Tăng khoảng cách từ nội dung */
+        }
+
+        .list_footer a, .list_footer b, .fot_copyright {
+            color: #adb5bd;
+        }
+
+        .bg-footer-bottom {
+            background-color: #212529; /* Đổi màu thanh bottom tối hơn */
+            padding: 10px 0;
+            border-top: 1px solid #495057;
+        }
+    </style>
+
+    @RenderSection("styles", required: false)
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg custom-navbar sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="@Url.Action("TrangChu", "Admin")">
+                <i class="bi bi-shop"></i> QUẢN TRỊ HỆ THỐNG - TRANG NHÂN VIÊN
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminTopNavbar" aria-controls="adminTopNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="adminTopNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("TrangChu", "NhanVien")"><i class="bi bi-speedometer2"></i> Tổng quan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action("QuanLyTatCaDonHang", "NhanVien")"><i class="bi bi-truck"></i> Quản lý Đơn hàng</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-circle"></i> Tài khoản Nhân Viên
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminDropdown">
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-dark" href="@Url.Action("Login", "Account")"><i class="bi bi-box-arrow-right"></i> Đăng xuất</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid flex-grow-1">
+        <div class="row g-0">
+            @* Sử dụng g-0 để loại bỏ khoảng cách giữa các cột *@
+
+            @* Cột Sidebar *@
+            <div class="col-lg-2 col-md-3 admin-sidebar">
+                <div class="sidebar-content">
+                    <div class="list-group">
+
+                        <h6 class="text-uppercase text-muted">Quản lý Đơn hàng</h6>
+                        <a href="@Url.Action("QuanLyTatCaDonHang", "NhanVien")" class="list-group-item list-group-item-action admin-nav-item">
+                            <i class="bi bi-receipt-cutoff text-primary"></i> Tất cả Đơn Hàng
+                        </a>
+
+                        <h6 class="text-uppercase text-muted">Quản lý Sản phẩm</h6>
+                        <a href="@Url.Action("QuanLyKho", "NhanVien")" class="list-group-item list-group-item-action admin-nav-item">
+                            <i class="bi bi-box-seam text-info"></i> Quản lý Kho
+                        </a>
+                        <a href="@Url.Action("ThongKe", "NhanVien")" class="list-group-item list-group-item-action admin-nav-item">
+                            <i class="bi bi-bar-chart-line-fill"></i> Báo cáo & Thống kê
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            @* Cột Nội dung chính *@
+            <div class="col-lg-10 col-md-9 p-3">
+                <div class="main-content-area">
+                    @RenderBody()
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="mid-footer">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-xs-12 col-md-8 col-lg-6 footer-info">
+                        <div class="list-menu toggle-mn">
+                            <div class="content-contact clearfix">
+                                <span class="list_footer">
+                                    <b><i class="bi bi-geo-alt"></i> Địa chỉ:</b> 140 Lê Trọng Tấn, Tây Thạnh, Tân Phú, TP.HCM.
+                                </span>
+                            </div>
+                            <div class="content-contact clearfix">
+                                <span class="list_footer">
+                                    <b><i class="bi bi-phone"></i> Điện thoại:</b>
+                                    <a title="0932423121" href="tel:0932423121">0932423121</a>
+                                </span>
+                            </div>
+                            <div class="content-contact clearfix">
+                                <span class="list_footer">
+                                    <b><i class="bi bi-envelope"></i> Email:</b>
+                                    <a title="dienmayxanhvn@gmail.com" href="mailto:dienmayxanhvn@gmail.com">dienmayxanhvn@gmail.com</a>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bg-footer-bottom copyright clearfix">
+            <div class="container">
+                <div class="row">
+                    <div id="copyright" class="col-lg-12 fot_copyright">
+                        <span class="wsp">
+                            © Bản quyền thuộc về <b>Dien May Xanh</b>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+    @* --- Logic đánh dấu mục đang Active trong Sidebar (JS) --- *@
+    <script>
+        $(document).ready(function () {
+            var url = window.location.pathname;
+            // Kiểm tra và loại bỏ các mục active cũ
+            $('.list-group-item.admin-nav-item').removeClass('active');
+
+            // Tìm và đánh dấu mục đang active
+            $('.list-group-item.admin-nav-item').each(function () {
+                if ($(this).attr('href').indexOf(url) !== -1 && url.length > 1) {
+                    $(this).addClass('active');
+                }
+            });
+
+            // Trường hợp trang chủ Admin
+            if (url.toLowerCase().indexOf('/admin/trangchu') !== -1 || url.toLowerCase() === '/admin') {
+                $('.custom-navbar .nav-link').each(function () {
+                    if ($(this).attr('href').toLowerCase().indexOf('/admin/trangchu') !== -1) {
+                        $(this).addClass('active');
+                    }
+                });
+            }
+        });</script>
+
+    @RenderSection("scripts", required: false)
+
+</body>
+</html>

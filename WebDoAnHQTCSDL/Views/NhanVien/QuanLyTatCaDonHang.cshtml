@@ -1,0 +1,63 @@
+﻿@model IEnumerable<WebDoAnHQTCSDL.Models.DonHang>
+
+@{
+    ViewBag.Title = "Lịch Sử Đơn Hàng";
+    Layout = "~/Views/Shared/_LayoutPageNhanVien.cshtml";
+    var trangThaiMap = (Dictionary<int, string>)ViewBag.TrangThaiMap;
+}
+
+<h2>@ViewBag.Title</h2>
+<div class="mb-3">
+    <a href="@Url.Action("QuanLyTatCaDonHang", "NhanVien")" class="btn btn-outline-dark btn-sm">Tất cả</a>
+    <a href="@Url.Action("QuanLyTatCaDonHang", "NhanVien", new { trangThaiLoc = 1 })" class="btn btn-outline-primary btn-sm">Đã xác nhận</a>
+    <a href="@Url.Action("QuanLyTatCaDonHang", "NhanVien", new { trangThaiLoc = 2 })" class="btn btn-outline-info btn-sm">Đang giao</a>
+    <a href="@Url.Action("QuanLyTatCaDonHang", "NhanVien", new { trangThaiLoc = 3 })" class="btn btn-outline-success btn-sm">Hoàn tất</a>
+</div>
+
+@if (Model.Any())
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Mã ĐH</th>
+                <th>Ngày Đặt</th>
+                <th>Khách Hàng</th>
+                <th>Tổng Tiền</th>
+                <th>Trạng Thái</th>
+                <th>Tác Vụ</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                string statusClass = "";
+                int trangThai = item.TrangThaiDonHang ?? 0;
+                switch (trangThai)
+                {
+                    case 0: statusClass = "bg-warning text-dark"; break;
+                    case 1: statusClass = "bg-primary text-white"; break;
+                    case 3: statusClass = "bg-success text-white"; break;
+                    case 4: statusClass = "bg-danger text-white"; break;
+                    default: statusClass = "bg-secondary text-white"; break;
+                }
+
+                <tr>
+                    <td>@item.MaDonHang</td>
+                    <td>@(item.NgayDat.HasValue ? item.NgayDat.Value.ToString("dd/MM/yyyy") : "")</td>
+                    <td>@(item.KhachHang != null ? item.KhachHang.HoTen : "Vãng lai")</td>
+                    <td>@string.Format("{0:N0}", item.TongTien)</td>
+                    <td><span class="badge @statusClass">@trangThaiMap[trangThai]</span></td>
+                    <td>
+                        <a href="@Url.Action("ChiTietDonHang", "NhanVien", new { maDH = item.MaDonHang })" class="btn btn-sm btn-outline-secondary">
+                            Xem
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">Không tìm thấy đơn hàng nào.</div>
+}

@@ -1,0 +1,84 @@
+﻿
+@model IEnumerable<WebDoAnHQTCSDL.Models.DonHang>
+
+@{
+    ViewBag.Title = "Lịch Sử Đơn Hàng";
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+}
+
+<div class="container py-5">
+    <h3 class="mb-4 text-primary border-bottom pb-2"><i class="fas fa-history me-2"></i>Lịch sử mua hàng</h3>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            <i class="fas fa-shopping-cart fa-2x mb-3 d-block"></i>
+            <h5>Bạn chưa có đơn hàng nào!</h5>
+            <a href="/Home/Index" class="btn btn-primary mt-2">Mua sắm ngay</a>
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="py-3 ps-4">Mã ĐH</th>
+                                <th class="py-3">Ngày đặt</th>
+                                <th class="py-3">Tổng tiền</th>
+                                <th class="py-3">Thanh toán</th>
+                                <th class="py-3">Trạng thái</th>
+                                <th class="py-3 text-end pe-4">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="ps-4 fw-bold">#@item.MaDonHang</td>
+                                    <td>@string.Format("{0:dd/MM/yyyy HH:mm}", item.NgayDat)</td>
+                                    <td class="fw-bold text-danger">@string.Format("{0:N0} đ", item.TongTien)</td>
+                                    <td>
+                                        @if (item.TrangThaiThanhToan == true)
+                                        {
+                                            <span class="badge bg-success"><i class="fas fa-check me-1"></i>Đã thanh toán</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark"><i class="fas fa-clock me-1"></i>Chưa thanh toán</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @* 0: Chờ xử lý, 1: Đang giao, 2: Đã giao, 3: Đã hủy *@
+                                        @switch (item.TrangThaiDonHang)
+                                        {
+                                            case 0:
+                                                <span class="badge bg-secondary">Chờ xử lý</span>
+                                                break;
+                                            case 1:
+                                                <span class="badge bg-info text-dark">Đang giao hàng</span>
+                                                break;
+                                            case 2:
+                                                <span class="badge bg-success">Giao thành công</span>
+                                                break;
+                                            case 3:
+                                                <span class="badge bg-danger">Đã hủy</span>
+                                                break;
+                                        }
+                                    </td>
+                                    <td class="text-end pe-4">
+                                        <a href="@Url.Action("ChiTietDonHang", "Profile", new { id = item.MaDonHang })" class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-eye"></i> Chi tiết
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+</div>

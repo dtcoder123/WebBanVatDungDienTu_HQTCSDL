@@ -1,0 +1,75 @@
+﻿@model IEnumerable<WebDoAnHQTCSDL.Models.DonHang>
+
+@{
+    ViewBag.Title = "Đơn Hàng Đang Chờ Xử Lý";
+    Layout = "~/Views/Shared/_LayoutPageAdmin.cshtml";
+}
+
+<h2 class="mb-4">📋 @ViewBag.TrangThaiHienTai (@Model.Count() đơn hàng)</h2>
+
+@if (TempData["ThongBaoLoi"] != null)
+{
+    <div class="alert alert-danger">@TempData["ThongBaoLoi"]</div>
+}
+@if (TempData["ThongBaoThanhCong"] != null)
+{
+    <div class="alert alert-success">@TempData["ThongBaoThanhCong"]</div>
+}
+
+@if (Model.Any())
+{
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>Mã ĐH</th>
+                    <th>Ngày Đặt</th>
+                    <th>Khách Hàng (Tài Khoản)</th>
+                    <th>Người Nhận & SĐT</th> @* Đã Sửa Đổi *@
+                    <th>Tổng Tiền</th>
+                    <th>Địa Chỉ Giao</th>
+                    <th>PT Thanh Toán</th>
+                    <th>Tác Vụ</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.MaDonHang)</td>
+                        <td>@(item.NgayDat.HasValue ? item.NgayDat.Value.ToString("dd/MM/yyyy HH:mm") : "")</td>
+                        <td>
+                            @if (item.KhachHang != null)
+                            {
+                                <strong>@Html.DisplayFor(modelItem => item.KhachHang.TaiKhoan)</strong>
+                            }
+                            else
+                            {
+                                <span class="text-danger">(Vãng Lai)</span>
+                            }
+                        </td>
+                        <td>
+                             @* Hiển thị Tên người nhận và SĐT *@
+                            <strong>@Html.DisplayFor(modelItem => item.KhachHang.HoTen)</strong><br />
+                            <small>SĐT: @Html.DisplayFor(modelItem => item.KhachHang.DienThoai)</small>
+                        </td>
+                        <td>@string.Format("{0:N0} VNĐ", item.TongTien)</td>
+                        <td>@Html.DisplayFor(modelItem => item.DiaChiGiao)</td>
+                        <td>@Html.DisplayFor(modelItem => item.PhuongThucThanhToan)</td>
+                        <td>
+                            <a href="@Url.Action("ChiTietDonHang", new { maDH = item.MaDonHang })" class="btn btn-sm btn-primary">
+                                Chi Tiết & Xử Lý
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning">
+        Không có đơn hàng nào ở trạng thái Đang Chờ hiện tại.
+    </div>
+}

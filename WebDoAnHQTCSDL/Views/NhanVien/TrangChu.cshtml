@@ -1,0 +1,38 @@
+﻿@{
+    ViewBag.Title = "Trang Chủ Nhân Viên";
+    // Bạn có thể tạo _LayoutPageNhanVien.cshtml riêng nếu muốn ẩn menu Backup
+    Layout = "~/Views/Shared/_LayoutPageNhanVien.cshtml";
+}
+
+<h2>Khu vực làm việc của Nhân Viên</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card bg-info text-white mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Đơn Hàng Cần Xử Lý</h5>
+                <p class="card-text">
+                    Kiểm tra và xác nhận các đơn hàng mới.
+                </p>
+                <a href="@Url.Action("DonHangDangCho", "NhanVien")" class="btn btn-light">
+                    Xem Đơn Hàng Đang Chờ
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-success text-white mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Tra Cứu Kho Hàng</h5>
+                <p class="card-text">
+                    Kiểm tra tồn kho và vị trí sản phẩm.
+                </p>
+                <a href="@Url.Action("QuanLyKho", "NhanVien")" class="btn btn-light">
+                    Tra Cứu Kho
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

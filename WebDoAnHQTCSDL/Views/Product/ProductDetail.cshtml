@@ -1,0 +1,467 @@
+﻿@model WebDoAnHQTCSDL.Models.SanPham
+
+
+
+@{
+
+    ViewBag.Title = Model.TenSanPham;
+
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+
+}
+
+
+
+<style>
+    /* --------------------------------- */
+
+    /* 🎨 CSS GIAO DIỆN CHI TIẾT SẢN PHẨM */
+
+    /* (GIỮ NGUYÊN CSS ĐÃ CUNG CẤP TRƯỚC) */
+
+    /* --------------------------------- */
+
+
+
+    .detail-container {
+        max-width: 1200px;
+        margin: 20px auto;
+        padding: 0 15px;
+        font-family: Arial, sans-serif;
+    }
+
+
+
+    .product-title-area {
+        margin-bottom: 20px;
+    }
+
+
+
+        .product-title-area h1 {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin: 0;
+        }
+
+
+
+    .main-product-section {
+        display: flex;
+        gap: 30px;
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+    }
+
+
+
+    .product-image-col {
+        flex: 0 0 400px;
+        text-align: center;
+        position: relative;
+    }
+
+
+
+        .product-image-col img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+
+
+
+    .product-detail-col {
+        flex-grow: 1;
+    }
+
+
+
+    .product-price {
+        font-size: 32px;
+        font-weight: bold;
+        color: #d0021b;
+        margin-top: 5px;
+        margin-bottom: 10px;
+    }
+
+
+
+    .product-old-price {
+        font-size: 18px;
+        color: #999;
+        text-decoration: line-through;
+        margin-left: 10px;
+    }
+
+
+
+    .discount-badge {
+        display: inline-block;
+        background: #f1f1f1;
+        color: #d0021b;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-weight: bold;
+        font-size: 14px;
+        margin-top: 10px;
+        border: 1px dashed #d0021b;
+    }
+
+
+
+    .promo-box {
+        border: 1px solid #ffba00;
+        background-color: #fff8e1;
+        padding: 15px;
+        border-radius: 6px;
+        margin-top: 20px;
+    }
+
+
+
+        .promo-box h4 {
+            color: #ffba00;
+            font-size: 16px;
+            margin-top: 0;
+            border-bottom: 1px dotted #ffba00;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+
+
+
+        .promo-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+
+
+        .promo-box li {
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #333;
+        }
+
+
+
+    .btn-buy {
+        display: block;
+        width: 100%;
+        background-color: #d0021b;
+        color: white;
+        text-align: center;
+        padding: 15px;
+        border-radius: 8px;
+        font-size: 18px;
+        font-weight: bold;
+        text-decoration: none;
+        margin-top: 20px;
+        transition: background-color 0.2s;
+    }
+
+
+
+        .btn-buy:hover {
+            background-color: #a80016;
+        }
+
+
+
+    .buy-options p {
+        text-align: center;
+        font-size: 12px;
+        color: #777;
+        margin-top: 10px;
+    }
+
+
+
+    .product-content-section {
+        margin-top: 40px;
+        display: flex;
+        gap: 30px;
+    }
+
+
+
+    .product-description-col {
+        flex: 2;
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+    }
+
+
+
+    .product-specs-col {
+        flex: 1;
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+    }
+
+
+
+    .section-heading {
+        font-size: 20px;
+        font-weight: bold;
+        color: #333;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+    }
+
+
+
+    .specs-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+
+
+        .specs-table tr:nth-child(odd) {
+            background-color: #f7f7f7;
+        }
+
+
+
+        .specs-table th, .specs-table td {
+            padding: 10px 15px;
+            border: 1px solid #eee;
+            text-align: left;
+            font-size: 14px;
+        }
+
+
+
+        .specs-table th {
+            width: 40%;
+            font-weight: normal;
+            color: #666;
+        }
+
+
+
+    @@media (max-width: 992px) {
+
+        .main-product-section, .product-content-section {
+            flex-direction: column;
+        }
+
+
+
+        .product-image-col {
+            flex: 1;
+            max-width: 100%;
+        }
+    }
+</style>
+
+
+
+<div class="detail-container">
+
+
+
+    @* Tiêu đề sản phẩm *@
+
+    <div class="product-title-area">
+
+        <h1>@Model.TenSanPham</h1>
+
+    </div>
+
+
+
+    @* PHẦN 1: ẢNH, GIÁ & MUA HÀNG *@
+
+    <div class="main-product-section">
+
+
+
+        @* Cột 1: Hình ảnh *@
+
+        <div class="product-image-col">
+
+            <img src="@Model.HinhAnh" alt="@Model.TenSanPham" />
+
+            <p style="font-size: 12px; color: #777; margin-top: 10px;">Ảnh sản phẩm</p>
+
+        </div>
+
+
+
+        @* Cột 2: Thông tin chi tiết, Giá, Khuyến mãi *@
+
+        <div class="product-detail-col">
+
+
+
+            @* Khối giá *@
+
+            <div class="price-block">
+
+                @if (Model.GiaGoc.HasValue && Model.GiaGoc > Model.GiaBan)
+                {
+
+                    decimal giamGia = Math.Round((Model.GiaGoc.Value - (Model.GiaBan ?? 0)) / Model.GiaGoc.Value * 100);
+
+                    <span class="product-old-price">@string.Format("{0:N0}₫", Model.GiaGoc)</span>
+
+                    <span class="discount-badge">Giảm @giamGia%</span>
+
+                }
+
+                <div class="product-price">@string.Format("{0:N0}₫", Model.GiaBan)</div>
+
+            </div>
+
+
+
+            @* Thông tin tóm tắt (hoặc các đặc điểm nổi bật) *@
+
+            <ul style="list-style-type: square; color: #007bff; padding-left: 20px; margin-top: 15px;">
+
+                <li style="color: #333;"> Mã sản phẩm: @Model.MaSanPham</li>
+
+                <li style="color: #333;">@(Model.BaoHanh ?? 0) tháng bảo hành chính hãng.</li>
+
+                <li style="color: #333;">Miễn phí vận chuyển và lắp đặt.</li>
+
+                <li style="color: #333;">Đổi trả trong 30 ngày nếu lỗi nhà sản xuất.</li>
+
+            </ul>
+
+
+
+            @* Khuyến mãi đi kèm (Mô phỏng box quà tặng - Có thể bỏ nếu không cần thiết) *@
+
+            <div class="promo-box">
+
+                <h4>🎁 KHUYẾN MÃI ĐẶC BIỆT 🎁</h4>
+
+                <ul style="margin-top: 10px;">
+
+                    <li>✓ Trả góp 0% qua thẻ tín dụng.</li>
+
+                    <li>✓ Tặng Voucher giảm giá 500.000₫ cho lần mua tiếp theo.</li>
+
+                    <li>✓ Gói vệ sinh sản phẩm trọn đời.</li>
+
+                </ul>
+
+            </div>
+
+
+
+            @* Nút Mua hàng *@
+
+            <div class="buy-options">
+
+                @* SỬA ĐỔI ĐƯỜNG DẪN TẠI ĐÂY: Gọi Action ThemVaoGio và truyền MaSanPham *@
+
+                <a href="@Url.Action("ThemVaoGio", "Cart", new { maSP = Model.MaSanPham, soLuong = 1 })" class="btn-buy">
+
+                    THÊM VÀO GIỎ HÀNG
+
+                </a>
+
+                <p>Gọi đặt hàng: **1800 1061** (Miễn phí)</p>
+
+            </div>
+
+            @* PHẦN 2: MÔ TẢ & THÔNG SỐ KỸ THUẬT *@
+
+            <div class="product-content-section">
+
+
+
+                @* Cột 1: Chi tiết Mô tả sản phẩm *@
+
+                <div class="product-description-col">
+
+                    <h2 class="section-heading">Chi tiết sản phẩm</h2>
+
+                    @Html.Raw(Model.MoTa) @* Giả sử MoTa là HTML *@
+
+
+
+                    @if (string.IsNullOrEmpty(Model.MoTa))
+                    {
+
+                        <p>Thông tin chi tiết sản phẩm đang được cập nhật...</p>
+
+                    }
+
+                </div>
+
+
+
+                @* Cột 2: Thông số kỹ thuật (Chỉ dùng các thuộc tính có sẵn) *@
+
+                <div class="product-specs-col">
+
+                    <h2 class="section-heading">Thông số kỹ thuật</h2>
+
+                    <table class="specs-table">
+
+                        <tr>
+
+                            <th>Thương hiệu</th>
+
+                            @* Sử dụng điều kiện kiểm tra null an toàn *@
+
+                            <td>
+
+                                @if (Model.ThuongHieu != null)
+                                {
+
+                                    @Html.DisplayFor(model => model.ThuongHieu.TenThuongHieu)
+
+                                }
+
+                                else
+                                {
+
+                                    <span>(Chưa xác định)</span>
+
+                                }
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+                            <th>Bảo hành</th>
+
+                            <td>@(Model.BaoHanh ?? 0) tháng</td>
+
+                        </tr>
+                        <tr>
+
+                            <th>Giá bán hiện tại</th>
+
+                            <td>@string.Format("{0:N0}₫", Model.GiaBan)</td>
+
+                        </tr>
+
+                    </table>
+
+                </div>
+
+
+
+            </div>
+
+
+
+        </div>
+

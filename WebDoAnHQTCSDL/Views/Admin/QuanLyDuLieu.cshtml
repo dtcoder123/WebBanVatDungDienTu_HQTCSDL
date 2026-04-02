@@ -1,0 +1,81 @@
+﻿@model WebDoAnHQTCSDL.Models.BackupRestoreViewModel
+@{
+    Layout = "~/Views/Shared/_LayoutPageAdmin.cshtml";
+    ViewBag.Title = "Sao lưu & Phục hồi Dữ liệu";
+}
+
+<h2><i class="bi bi-database-fill-gear"></i> @ViewBag.Title</h2>
+<hr />
+
+@* Hiển thị thông báo (từ TempData) *@
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-@(Convert.ToBoolean(TempData["IsSuccess"]) ? "success" : "danger") alert-dismissible fade show" role="alert">
+        <strong>@(Convert.ToBoolean(TempData["IsSuccess"]) ? "Thành công!" : "Lỗi!")</strong> @TempData["Message"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="row justify-content-center">
+    @* 1. Hàng chính: Sử dụng justify-content-center để căn giữa container con *@
+
+    <div class="col-lg-10 col-md-12">
+        @* 2. Container con (rộng 10 cột) được căn giữa màn hình *@
+
+        <div class="row">
+            @* 3. Hàng mới chứa 2 cột con 6/6 để chúng chia đôi diện tích 10 cột kia *@
+
+            <div class="col-md-6 mb-4">
+                <div class="card shadow h-100">
+                    @* Thêm h-100 để hai card bằng nhau *@
+                    <div class="card-header bg-primary text-white">
+                        <i class="bi bi-cloud-arrow-up"></i> Sao Lưu Dữ Liệu
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">Tạo bản sao lưu hiện tại của Cơ sở dữ liệu để phòng trường hợp khẩn cấp.</p>
+                        @using (Html.BeginForm("SaoLuuDuLieu", "Admin", FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+                            <div class="mb-3">
+                                @Html.LabelFor(model => model.BackupFileName, new { @class = "form-label" })
+                                @Html.TextBoxFor(model => model.BackupFileName, new { @class = "form-control", placeholder = "Tên file backup" })
+                                @Html.ValidationMessageFor(model => model.BackupFileName, "", new { @class = "text-danger" })
+                            </div>
+                            <button type="submit" class="btn btn-success" onclick="return confirm('Bạn có chắc chắn muốn SAO LƯU dữ liệu ngay bây giờ không?')">
+                                <i class="bi bi-save"></i> Thực hiện Sao Lưu
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card shadow h-100">
+                    @* Thêm h-100 để hai card bằng nhau *@
+                    <div class="card-header bg-danger text-white">
+                        <i class="bi bi-cloud-arrow-down"></i> Phục Hồi Dữ Liệu
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text text-danger">⚠️ CẢNH BÁO: Phục hồi sẽ XÓA TOÀN BỘ dữ liệu hiện tại và thay thế bằng dữ liệu từ bản sao lưu. Hãy thận trọng!</p>
+                        @using (Html.BeginForm("PhucHoiDuLieu", "Admin", FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+                            <div class="mb-3">
+                                @Html.LabelFor(model => model.SelectedRestoreFile, new { @class = "form-label" })
+                                @Html.DropDownListFor(model => model.SelectedRestoreFile,
+                                                            new SelectList(Model.AvailableBackupFiles, Model.SelectedRestoreFile),
+                                                            "--- Chọn File Backup ---",
+                                                            new { @class = "form-select", required = "required" })
+                                @Html.ValidationMessageFor(model => model.SelectedRestoreFile, "", new { @class = "text-danger" })
+                            </div>
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('BẠN CÓ CHẮC CHẮN muốn PHỤC HỒI? Việc này không thể hoàn tác!')">
+                                <i class="bi bi-arrow-clockwise"></i> Thực hiện Phục Hồi
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

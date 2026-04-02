@@ -1,0 +1,196 @@
+﻿@model WebDoAnHQTCSDL.Models.SanPham
+
+@{
+    ViewBag.Title = "Chỉnh sửa sản phẩm";
+    Layout = "~/Views/Shared/_LayoutPageAdmin.cshtml";
+}
+
+<div class="card shadow-lg mb-5 border-0 rounded-4">
+    <div class="card-header bg-dark text-white py-3 rounded-top-4">
+        <h4 class="mb-0"><i class="bi bi-pencil-square me-2 text-warning"></i> CHỈNH SỬA SẢN PHẨM</h4>
+        <p class="mb-0 text-muted small">Mã SP: <span class="fw-bold text-white">@Model.MaSanPham</span></p>
+    </div>
+    <div class="card-body p-4">
+
+        @* Đảm bảo FormMethod.Post và enctype="multipart/form-data" để gửi file *@
+        @using (Html.BeginForm("Edit", "Product", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            @Html.AntiForgeryToken()
+            <div class="alert alert-danger mb-4" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i> @Html.ValidationSummary(true, "Vui lòng kiểm tra lại thông tin đã nhập:")
+            </div>
+
+            @Html.HiddenFor(model => model.MaSanPham)
+            @Html.HiddenFor(model => model.HinhAnh) @* Giữ lại ảnh cũ nếu không có ảnh mới *@
+
+            <div class="row">
+                <div class="col-md-6 border-end pe-4">
+
+                    <h5 class="text-primary mb-3">Thông tin Cơ bản</h5>
+
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.MaSanPham, "Mã SP", new { @class = "form-label fw-bold" })
+                        <input type="text" class="form-control form-control-sm bg-light" value="@Model.MaSanPham" disabled="disabled" />
+                        <small class="form-text text-muted">Mã sản phẩm không thể thay đổi.</small>
+                    </div>
+
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.TenSanPham, "Tên Sản Phẩm (*)", new { @class = "form-label fw-bold" })
+                        @Html.EditorFor(model => model.TenSanPham, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.TenSanPham, "", new { @class = "text-danger small" })
+                    </div>
+
+
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(model => model.GiaBan, "Giá Bán (VNĐ) (*)", new { @class = "form-label fw-bold" })
+                            @Html.EditorFor(model => model.GiaBan, new { htmlAttributes = new { @class = "form-control", @type = "number", @min = "0" } })
+                            @Html.ValidationMessageFor(model => model.GiaBan, "", new { @class = "text-danger small" })
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(model => model.GiaGoc, "Giá Gốc (VNĐ)", new { @class = "form-label fw-bold" })
+                            @Html.EditorFor(model => model.GiaGoc, new { htmlAttributes = new { @class = "form-control", @type = "number", @min = "0" } })
+                            @Html.ValidationMessageFor(model => model.GiaGoc, "", new { @class = "text-danger small" })
+                        </div>
+                    </div>
+
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.KhuyenMai, "Khuyến Mãi (%)", new { @class = "form-label fw-bold" })
+                        @Html.EditorFor(model => model.KhuyenMai, new { htmlAttributes = new { @class = "form-control", @type = "number", @min = "0", @max = "100" } })
+                        @Html.ValidationMessageFor(model => model.KhuyenMai, "", new { @class = "text-danger small" })
+                    </div>
+
+
+                    <div class="mb-3 pt-3 border-top mt-4">
+                        @Html.LabelFor(model => model.MoTa, "Mô Tả Sản Phẩm", new { @class = "form-label fw-bold" })
+                        @Html.TextAreaFor(model => model.MoTa, new { @class = "form-control", rows = 6 })
+                        @Html.ValidationMessageFor(model => model.MoTa, "", new { @class = "text-danger small" })
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 ps-4"> 
+
+                    <h5 class="text-primary mb-3">Phân loại & Tồn kho</h5>
+
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.MaDanhMuc, "Danh Mục (*)", new { @class = "form-label fw-bold" })
+                        @Html.DropDownList("MaDanhMuc", null, "-- Chọn Danh Mục --", new { @class = "form-select" })
+                        @Html.ValidationMessageFor(model => model.MaDanhMuc, "", new { @class = "text-danger small" })
+                    </div>
+
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.MaThuongHieu, "Thương Hiệu (*)", new { @class = "form-label fw-bold" })
+                        @Html.DropDownList("MaThuongHieu", null, "-- Chọn Thương Hiệu --", new { @class = "form-select" })
+                        @Html.ValidationMessageFor(model => model.MaThuongHieu, "", new { @class = "text-danger small" })
+                    </div>
+
+
+                    <div class="mb-3">
+                        @Html.LabelFor(model => model.SoLuongTon, "Số Lượng Tồn Kho Tổng (*)", new { @class = "form-label fw-bold" })
+                        @Html.EditorFor(model => model.SoLuongTon, new { htmlAttributes = new { @class = "form-control bg-warning-subtle", @type = "number", @min = "0", disabled = "disabled" } })
+                        @Html.ValidationMessageFor(model => model.SoLuongTon, "", new { @class = "text-danger small" })
+                        <small class="form-text text-danger fst-italic mt-1 d-block">
+                            <i class="bi bi-exclamation-circle-fill"></i> Không được sửa thủ công. Sử dụng chức năng Nhập/Xuất kho.
+                        </small>
+                        
+
+                        @Html.HiddenFor(model => model.SoLuongTon)
+                    </div>
+
+                    <h5 class="text-primary mb-3 mt-4 pt-3 border-top">Hình ảnh & Trạng thái</h5>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+
+                            @if (!string.IsNullOrEmpty(Model.HinhAnh))
+                            {
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Ảnh hiện tại:</label>
+                                    <div class="border p-2 rounded bg-white text-center">
+                                        <img src="@Url.Content(Model.HinhAnh)" alt="Ảnh sản phẩm" style="max-width: 100%; max-height: 120px; border-radius: 4px;" />
+                                    </div>
+                                    <small class="form-text text-muted text-truncate d-block mt-1" title="@Model.HinhAnh">@Model.HinhAnh</small>
+                                </div>
+                            } else {
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Ảnh hiện tại:</label>
+                                    <div class="border p-4 rounded bg-light text-center text-muted">
+                                        <i class="bi bi-image-fill me-1"></i> Chưa có ảnh
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        <div class="col-md-6">
+
+                            <div class="mb-3">
+                                <label for="HinhAnhFile" class="form-label fw-bold">Thay Đổi Hình Ảnh</label>
+                                <input type="file" name="HinhAnhFile" id="HinhAnhFile" class="form-control form-control-sm" accept="image/*" />
+                                <small class="form-text text-muted">Chọn file để thay thế ảnh hiện tại.</small>
+                            </div>
+
+                            <div class="mb-3 mt-4 pt-3 border-top">
+                                <label class="form-check-label fw-bold d-block mb-2">Trạng Thái Kinh Doanh:</label>
+                                <div class="form-check form-switch">
+
+                                    <input type="checkbox" name="TrangThai" id="TrangThai" value="true" class="form-check-input form-check-input-lg" role="switch"
+                                           @(Model.TrangThai.GetValueOrDefault() ? "checked" : "") />
+                                    
+
+                                    <input type="hidden" name="TrangThai" value="@(!Model.TrangThai.GetValueOrDefault() ? "false" : "")" />
+
+                                    <label for="TrangThai" class="form-check-label fw-medium">
+                                        @if (Model.TrangThai.GetValueOrDefault())
+                                        {
+                                            <span class="text-success">Đang Kinh Doanh</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-danger">Ngừng Kinh Doanh</span>
+                                        }
+                                    </label>
+                                </div>
+                                @Html.ValidationMessageFor(model => model.TrangThai, "", new { @class = "text-danger small" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3 pt-4 border-top text-end">
+                <a href="@Url.Action("QuanLyKho", "Admin")" class="btn btn-outline-secondary me-2"><i class="bi bi-arrow-left"></i> Hủy & Quay lại</a>
+                <button type="submit" class="btn btn-success btn-lg"><i class="bi bi-save"></i> Lưu Thay Đổi</button>
+            </div>
+        }
+
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            // Cập nhật nhãn trạng thái khi switch thay đổi
+            $('#TrangThai').change(function () {
+                var isChecked = $(this).prop('checked');
+                var label = $(this).next('label'); // Lấy nhãn ngay sau switch
+
+                if (isChecked) {
+                    label.html('<span class="text-success">Đang Kinh Doanh</span>');
+                    // Cập nhật hidden field để đảm bảo gửi "true"
+                    $(this).nextAll('input[type="hidden"][name="TrangThai"]').val('');
+                } else {
+                    label.html('<span class="text-danger">Ngừng Kinh Doanh</span>');
+                    // Cập nhật hidden field để đảm bảo gửi "false"
+                    $(this).nextAll('input[type="hidden"][name="TrangThai"]').val('false');
+                }
+            });
+            // Khởi tạo label đúng với trạng thái ban đầu
+            $('#TrangThai').trigger('change');
+        });
+    </script>
+}

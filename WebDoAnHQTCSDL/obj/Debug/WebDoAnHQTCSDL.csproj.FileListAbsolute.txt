@@ -1,0 +1,247 @@
+E:\LuuDuLieuSinhVien\NguyenTranDinhThanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\WebDoAnHQTCSDL.dll.config
+E:\LuuDuLieuSinhVien\NguyenTranDinhThanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\WebDoAnHQTCSDL.dll
+E:\LuuDuLieuSinhVien\NguyenTranDinhThanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\WebDoAnHQTCSDL.pdb
+E:\LuuDuLieuSinhVien\NguyenTranDinhThanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.dll
+E:\LuuDuLieuSinhVien\NguyenTranDinhThanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.SqlServer.dll
+E:\LuuDuLieuSinhVien\NguyenTranDinhThanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Helpers.dll
+E:\LuuDuLieuSinhVien\NguyenTranDinhThanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Mvc.dll
+E:\LuuDuLieuSinhVien\NguyenTranDinhThanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Razor.dll
+E:\LuuDuLieuSinhVien\NguyenTranDinhThanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Deployment.dll
+E:\LuuDuLieuSinhVien\NguyenTranDinhThanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.dll
+E:\LuuDuLieuSinhVien\NguyenTranDinhThanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Razor.dll
+E:\LuuDuLieuSinhVien\NguyenTranDinhThanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.xml
+E:\LuuDuLieuSinhVien\NguyenTranDinhThanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.SqlServer.xml
+E:\LuuDuLieuSinhVien\NguyenTranDinhThanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Razor.xml
+E:\LuuDuLieuSinhVien\NguyenTranDinhThanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.xml
+E:\LuuDuLieuSinhVien\NguyenTranDinhThanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Deployment.xml
+E:\LuuDuLieuSinhVien\NguyenTranDinhThanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Razor.xml
+E:\LuuDuLieuSinhVien\NguyenTranDinhThanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Helpers.xml
+E:\LuuDuLieuSinhVien\NguyenTranDinhThanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Mvc.xml
+E:\LuuDuLieuSinhVien\NguyenTranDinhThanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnHQTCSDL.csprojResolveAssemblyReference.cache
+E:\LuuDuLieuSinhVien\NguyenTranDinhThanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnHQTCSDL.dll
+E:\LuuDuLieuSinhVien\NguyenTranDinhThanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnHQTCSDL.pdb
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\WebDoAnHQTCSDL.dll.config
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\WebDoAnHQTCSDL.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\WebDoAnHQTCSDL.pdb
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.SqlServer.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Helpers.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Razor.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Deployment.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Razor.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.xml
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.SqlServer.xml
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Razor.xml
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.xml
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Deployment.xml
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Razor.xml
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Helpers.xml
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnHQTCSDL.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnHQTCSDL.pdb
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\WebDoAnHQTCSDL.dll.config
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\WebDoAnHQTCSDL.dll
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\WebDoAnHQTCSDL.pdb
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.dll
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.SqlServer.dll
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Helpers.dll
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Mvc.dll
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Razor.dll
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Deployment.dll
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.dll
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Razor.dll
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.xml
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.SqlServer.xml
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Razor.xml
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.xml
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Deployment.xml
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Razor.xml
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Helpers.xml
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Mvc.xml
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnHQTCSDL.dll
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnHQTCSDL.pdb
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Web.Infrastructure.dll
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Web.Infrastructure.xml
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnHQTCSDL.csproj.AssemblyReference.cache
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnHQTCSDL.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnH.AFBAA1FC.Up2Date
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\WebDoAnHQTCSDL.dll.config
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\WebDoAnHQTCSDL.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\WebDoAnHQTCSDL.pdb
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.SqlServer.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Web.Infrastructure.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Helpers.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Mvc.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Razor.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Deployment.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Razor.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.xml
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.SqlServer.xml
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Razor.xml
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.xml
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Deployment.xml
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Razor.xml
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Helpers.xml
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Mvc.xml
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnHQTCSDL.csproj.AssemblyReference.cache
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnHQTCSDL.csproj.CoreCompileInputs.cache
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnH.AFBAA1FC.Up2Date
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnHQTCSDL.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnHQTCSDL.pdb
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EPPlus.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EPPlus.Interfaces.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EPPlus.xml
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.AspNet.Identity.Core.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.AspNet.Identity.EntityFramework.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Host.SystemWeb.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Security.Cookies.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Security.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Owin.dll
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.AspNet.Identity.Core.xml
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.AspNet.Identity.EntityFramework.xml
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.xml
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Host.SystemWeb.xml
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Security.xml
+C:\Users\ADMIN\Downloads\WebDoAnHQTCSDL (2)\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Security.Cookies.xml
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnHQTCSDL.csprojResolveAssemblyReference.cache
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnHQTCSDL.dll
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnHQTCSDL.pdb
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\WebDoAnHQTCSDL.dll.config
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\WebDoAnHQTCSDL.dll
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\WebDoAnHQTCSDL.pdb
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.dll
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.SqlServer.dll
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EPPlus.dll
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EPPlus.Interfaces.dll
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.AspNet.Identity.Core.dll
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.AspNet.Identity.EntityFramework.dll
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.dll
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Host.SystemWeb.dll
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Security.Cookies.dll
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Security.dll
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Web.Infrastructure.dll
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Owin.dll
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Helpers.dll
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Mvc.dll
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Razor.dll
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Deployment.dll
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.dll
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Razor.dll
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.xml
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.SqlServer.xml
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EPPlus.xml
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.AspNet.Identity.Core.xml
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.AspNet.Identity.EntityFramework.xml
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.xml
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Host.SystemWeb.xml
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Security.xml
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Security.Cookies.xml
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Razor.xml
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.xml
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Deployment.xml
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Razor.xml
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Helpers.xml
+E:\LuuDuLieuSinhVien\Thanh\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Mvc.xml
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\WebDoAnHQTCSDL.dll.config
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\WebDoAnHQTCSDL.dll
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\WebDoAnHQTCSDL.pdb
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.dll
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.SqlServer.dll
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EPPlus.dll
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EPPlus.Interfaces.dll
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.AspNet.Identity.Core.dll
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.AspNet.Identity.EntityFramework.dll
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.dll
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Host.SystemWeb.dll
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Security.Cookies.dll
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Security.dll
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Web.Infrastructure.dll
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Owin.dll
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Helpers.dll
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Mvc.dll
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Razor.dll
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Deployment.dll
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.dll
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Razor.dll
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.xml
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.SqlServer.xml
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EPPlus.xml
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.AspNet.Identity.Core.xml
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.AspNet.Identity.EntityFramework.xml
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.xml
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Host.SystemWeb.xml
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Security.xml
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Security.Cookies.xml
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Razor.xml
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.xml
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Deployment.xml
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Razor.xml
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Helpers.xml
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Mvc.xml
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnHQTCSDL.csproj.AssemblyReference.cache
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnHQTCSDL.csproj.CoreCompileInputs.cache
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnH.AFBAA1FC.Up2Date
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnHQTCSDL.dll
+D:\QT-CSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnHQTCSDL.pdb
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\WebDoAnHQTCSDL.dll.config
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\WebDoAnHQTCSDL.dll
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\WebDoAnHQTCSDL.pdb
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.dll
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.SqlServer.dll
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EPPlus.dll
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EPPlus.Interfaces.dll
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.AspNet.Identity.Core.dll
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.AspNet.Identity.EntityFramework.dll
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.dll
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Host.SystemWeb.dll
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Security.Cookies.dll
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Security.dll
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Web.Infrastructure.dll
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Owin.dll
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Helpers.dll
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Razor.dll
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Deployment.dll
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.dll
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Razor.dll
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.xml
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EntityFramework.SqlServer.xml
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EPPlus.xml
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.AspNet.Identity.Core.xml
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.AspNet.Identity.EntityFramework.xml
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.xml
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Host.SystemWeb.xml
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Security.xml
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Security.Cookies.xml
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Razor.xml
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.xml
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Deployment.xml
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Webpages.Razor.xml
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Helpers.xml
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnHQTCSDL.csprojResolveAssemblyReference.cache
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnHQTCSDL.dll
+C:\Users\ADMIN\Documents\Zalo Received Files\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnHQTCSDL.pdb
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnHQTCSDL.csproj.AssemblyReference.cache
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnHQTCSDL.csproj.CoreCompileInputs.cache
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EPPlus.dll
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EPPlus.Interfaces.dll
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.AspNet.Identity.Core.dll
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.AspNet.Identity.EntityFramework.dll
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.dll
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Host.SystemWeb.dll
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Security.Cookies.dll
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Security.dll
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Web.Infrastructure.dll
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Owin.dll
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Mvc.dll
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\EPPlus.xml
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.AspNet.Identity.Core.xml
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.AspNet.Identity.EntityFramework.xml
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.xml
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Host.SystemWeb.xml
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Security.xml
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\Microsoft.Owin.Security.Cookies.xml
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\bin\System.Web.Mvc.xml
+C:\Users\Admin\Downloads\WebDoAnHQTCSDL\WebDoAnHQTCSDL\WebDoAnHQTCSDL\obj\Debug\WebDoAnH.AFBAA1FC.Up2Date

@@ -1,0 +1,90 @@
+﻿@model IEnumerable<WebDoAnHQTCSDL.Models.DonHang>
+
+@{
+    ViewBag.Title = "Quản Lý Đơn Hàng";
+    Layout = "~/Views/Shared/_LayoutPageAdmin.cshtml";
+    var trangThaiMap = (Dictionary<int, string>)ViewBag.TrangThaiMap;
+}
+
+@if (Model.Any())
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Mã ĐH</th>
+                <th>Ngày Đặt</th>
+                <th>Khách Hàng</th>
+                <th>Tổng Tiền</th>
+                <th>Địa Chỉ Giao</th>
+                <th>Trạng Thái</th> 
+                                    <th>Tác Vụ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    // Xác định màu sắc cho trạng thái
+                                    string statusClass = "";
+                                    int trangThai = item.TrangThaiDonHang ?? 0;
+
+                                    switch (trangThai)
+                                    {
+                                        case 0: statusClass = "badge badge-warning"; break; // Đang Chờ
+                                        case 1: statusClass = "badge badge-primary"; break; // Đã Xác Nhận
+                                        case 2: statusClass = "badge badge-info"; break;    // Đang Giao
+                                        case 3: statusClass = "badge badge-success"; break; // Thành Công
+                                        case 4: statusClass = "badge badge-danger"; break;  // Đã Hủy
+                                        default: statusClass = "badge badge-secondary"; break;
+                                    }
+
+                                    <tr>
+                                        <td>@Html.DisplayFor(modelItem => item.MaDonHang)</td>
+                                        <td>@(item.NgayDat.HasValue ? item.NgayDat.Value.ToString("dd/MM/yyyy") : "")</td>
+                                        <td>
+                                            @(item.KhachHang != null ? item.KhachHang.HoTen : "(Khách vãng lai)")
+                                        </td>
+                                        <td>@string.Format("{0:N0}", item.TongTien) VNĐ</td>
+                                        <td>@Html.DisplayFor(modelItem => item.DiaChiGiao)</td>
+                                        <td>
+                                            <span class="@statusClass">
+                                                 @trangThaiMap[trangThai]
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <a href="@Url.Action("ChiTietDonHang", new { maDH = item.MaDonHang })" class="btn btn-sm btn-outline-secondary">
+                                                Xem Chi Tiết
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info">
+                            Không có đơn hàng nào trong danh sách này.
+                        </div>
+                    }
+
+                    <style>
+                    /* Thêm CSS cơ bản cho badge nếu cần */
+                    .badge {
+                        padding: 0.5em 0.7em;
+                        font-size: 85%;
+                        font-weight: 700;
+                        line-height: 1;
+                        text-align: center;
+                        white-space: nowrap;
+                        vertical-align: baseline;
+                        border-radius: 0.25rem;
+                        color: white;
+                    }
+                    .badge-warning { background-color: #ffc107; } /* Vàng - Đang chờ */
+                    .badge-primary { background-color: #007bff; } /* Xanh dương - Đã xác nhận */
+                    .badge-info { background-color: #17a2b8; }    /* Xanh nhạt - Đang giao */
+                    .badge-success { background-color: #28a745; } /* Xanh lá - Thành công */
+                    .badge-danger { background-color: #dc3545; }  /* Đỏ - Đã hủy */
+                    .badge-secondary { background-color: #6c757d; } /* Xám - Khác */
+                    </style>
+

@@ -1,0 +1,85 @@
+﻿@using WebDoAnHQTCSDL.Models
+@model List<ChiTietGioHang>
+@{
+    ViewBag.Title = "Giỏ Hàng Của Bạn";
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+    var tongTien = (decimal)ViewBag.TongTien;
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center text-primary">🛒 @ViewBag.Title</h2>
+    <hr />
+    @if (Model != null && Model.Count > 0)
+    {
+        <table class="table table-hover table-bordered">
+            <thead class="thead-dark">
+                <tr>
+                    <th style="width: 10%;">Hình ảnh</th>
+                    <th style="width: 35%;">Tên Sản Phẩm</th>
+                    <th style="width: 15%;" class="text-right">Đơn Giá</th>
+                    <th style="width: 10%;" class="text-center">Số Lượng</th>
+                    <th style="width: 15%;" class="text-right">Thành Tiền</th>
+                    <th style="width: 15%;">Thao Tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="text-center">
+                            <img src="@item.HinhAnh" alt="@item.TenSanPham" style="width: 70px; height: auto; border-radius: 5px;" />
+                        </td>
+                        <td>
+                            <strong>@item.TenSanPham</strong>
+                            <br /><small class="text-muted">Mã SP: @item.MaSanPham</small>
+                        </td>
+                        <td class="text-right">@string.Format("{0:N0} VNĐ", item.GiaBan)</td>
+                        <td class="text-center">
+                            @using (Html.BeginForm("CapNhatSoLuong", "Cart", FormMethod.Post, new { @style = "display:inline;" }))
+                            {
+                                @Html.Hidden("maSP", item.MaSanPham)
+                                <input type="number" name="soLuongMoi" value="@item.SoLuong" min="1" max="99"
+                                       class="form-control form-control-sm text-center d-inline" style="width: 65px;"
+                                       onchange="this.form.submit()" />
+                            }
+                        </td>
+                        <td class="text-right"><strong>@string.Format("{0:N0} VNĐ", item.ThanhTien)</strong></td>
+                        <td class="text-center">
+                            @Html.ActionLink("Xóa", "XoaSanPham", new { maSP = item.MaSanPham }, new { @class = "btn btn-danger btn-sm" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr class="table-info">
+                    <td colspan="4" class="text-right">
+                        <h4>Tổng Cộng:</h4>
+                    </td>
+                    <td class="text-right">
+                        <h4><strong>@string.Format("{0:N0} VNĐ", tongTien)</strong></h4>
+                    </td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <a href="/SanPham/Index" class="btn btn-secondary">Tiếp tục mua hàng</a>
+            </div>
+            <div class="col-md-6 text-right">
+                @* Action Checkout sẽ là nơi chuyển Giỏ hàng (Session) thành DonHang (DB) *@
+                <a href="/Checkout/Index" class="btn btn-success btn-lg">💰 Tiến hành Thanh toán</a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning text-center" role="alert">
+            Giỏ hàng của bạn hiện đang **rỗng**. Hãy thêm sản phẩm vào giỏ hàng!
+        </div>
+        <div class="text-center">
+            <a href="/Home/Index" class="btn btn-primary">Xem Sản Phẩm</a>
+        </div>
+    }
+</div>

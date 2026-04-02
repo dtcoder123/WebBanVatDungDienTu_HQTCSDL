@@ -1,0 +1,63 @@
+﻿@model WebDoAnHQTCSDL.Models.DonHang
+@{
+    ViewBag.Title = "Đặt Hàng Thành Công";
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+    var isCK = (bool)ViewBag.IsChuyenKhoan;
+    var tongThanhToan = Model.TongTien.HasValue ? Model.TongTien.Value : 0;
+}
+
+<div class="container my-5">
+    <div class="alert alert-success text-center">
+        <h2>🎉 ĐẶT HÀNG THÀNH CÔNG!</h2>
+        <p class="lead">Cảm ơn quý khách đã tin tưởng và mua sắm tại cửa hàng của chúng tôi.</p>
+        <p>Mã đơn hàng của quý khách là: <strong>DH#@Model.MaDonHang</strong></p>
+    </div>
+    <div class="row">
+        @* CỘT 1: THÔNG TIN ĐƠN HÀNG *@
+        <div class="col-md-7">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">Chi tiết Đơn hàng</div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li><strong>Ngày đặt:</strong> @Model.NgayDat.Value.ToString("dd/MM/yyyy HH:mm")</li>
+                        <li><strong>Địa chỉ giao:</strong> @Model.DiaChiGiao</li>
+                        <li><strong>Phương thức TT:</strong> @ViewBag.PhuongThuc</li>
+                        <li><strong>Trạng thái:</strong> Chờ xử lý</li>
+                        <li>---</li>
+                        <li class="h4"><strong>TỔNG TIỀN:</strong> <span class="text-danger">@string.Format("{0:N0}₫", tongThanhToan)</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        @* CỘT 2: THÔNG TIN THANH TOÁN (QR Code) *@
+        <div class="col-md-5">
+            @if (isCK)
+            {
+                <div class="card shadow-sm border-warning">
+                    <div class="card-header bg-warning text-dark h5">Vui lòng Chuyển khoản</div>
+                    <div class="card-body text-center">
+                        <p>Quý khách vui lòng chuyển khoản chính xác số tiền dưới đây:</p>
+                        <h4 class="text-danger">@string.Format("{0:N0}₫", tongThanhToan)</h4>
+
+
+                        <p class="small text-muted mt-2">Nội dung CK: **DH@Model.MaDonHang**</p>
+                        <hr />
+                        <p><strong>Ngân hàng:</strong> Vietcombank</p>
+                        <p><strong>Số tài khoản:</strong> 1038 7588 0556</p>
+                        <p><strong>Chủ tài khoản:</strong> NGUYEN VAN A</p>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info text-center">
+                    **Thanh toán khi nhận hàng (COD).** Chúng tôi sẽ giao hàng và thu tiền tận nơi.
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="/Home/Index" class="btn btn-primary btn-lg">Về trang chủ</a>
+    </div>
+</div>

@@ -1,0 +1,476 @@
+﻿@model List<WebDoAnHQTCSDL.Models.SanPham>
+
+@{
+    ViewBag.Title = "Trang Chủ";
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+
+    // Lấy danh sách sản phẩm khuyến mãi từ Model (dữ liệu từ Controller)
+    List<WebDoAnHQTCSDL.Models.SanPham> sanPhamNoiBat;
+
+    if (Model != null)
+    {
+        // Lọc các sản phẩm có Khuyến Mãi = true và Trạng Thái = true
+        sanPhamNoiBat = Model.Where(sp => sp.KhuyenMai == true && sp.TrangThai == true).ToList();
+    }
+    else
+    {
+        sanPhamNoiBat = new List<WebDoAnHQTCSDL.Models.SanPham>();
+    }
+
+    // Dữ liệu giả cho Danh mục (Bạn cần thay thế bằng dữ liệu thực tế từ bảng DanhMuc)
+    // Tôi sẽ giả định lấy Top 8 danh mục từ CSDL
+    var danhMucData = new List<Tuple<string, string, string>>()
+{
+        Tuple.Create("1", "Laptop", "laptop"),
+        Tuple.Create("2", "Máy lạnh", "air-conditioner"),
+        Tuple.Create("3", "Máy giặt", "washing-machine"),
+        Tuple.Create("4", "Tủ lạnh", "fridge"),
+        Tuple.Create("5", "Tivi", "tv"),
+        Tuple.Create("7", "Điện thoại", "smartphone"),
+        Tuple.Create("11", "Bếp điện", "stove"),
+        Tuple.Create("12", "Nồi cơm điện", "rice-cooker")
+    };
+}
+
+<style>
+    /* Định nghĩa màu theo style Điện Máy Xanh */
+    :root {
+        --primary-blue: #288ad6;
+        --danger-red: #d0021b; /* Màu đỏ nổi bật cho Sale/Price */
+        --sale-yellow: #fdd835;
+    }
+
+    /* --- KHỐI CHÍNH (BANNER & DANH MỤC) --- */
+    .top-content-wrapper {
+        display: flex;
+        justify-content: space-between;
+        max-width: 1450px;
+        margin: 0 auto 10px auto;
+        padding: 0 15px;
+        gap: 15px; /* Khoảng cách giữa Banner và Danh mục */
+    }
+
+    /* CỘT 1: KHỐI DANH MỤC (230px) */
+    .categories-column {
+        width: 230px;
+        flex-shrink: 0;
+        background-color: #fff;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .categories-title {
+        background-color: var(--primary-blue);
+        color: white;
+        padding: 10px 15px;
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 0;
+        border-radius: 8px 8px 0 0;
+    }
+
+    .main-menu-categories {
+        padding: 0;
+    }
+
+    .list-cates {
+        list-style: none;
+        padding: 5px 0;
+        margin: 0;
+    }
+
+    .cate-item a {
+        display: flex;
+        align-items: center;
+        padding: 10px 15px;
+        text-decoration: none;
+        color: #333;
+        font-size: 14px;
+        transition: background-color 0.2s;
+        font-weight: 500;
+    }
+
+        .cate-item a:hover {
+            background-color: #f0f8ff; /* Màu hover nhẹ nhàng */
+            color: var(--primary-blue);
+        }
+
+    .cate-item img {
+        width: 20px;
+        height: 20px;
+        object-fit: contain;
+        margin-right: 10px;
+        filter: grayscale(100%); /* Icon đen trắng */
+        transition: filter 0.2s;
+    }
+
+    .cate-item a:hover img {
+        filter: grayscale(0%); /* Icon có màu khi hover */
+    }
+
+    .gr-cates {
+        /* Bỏ CSS cũ, dùng lại cho menu nhỏ hơn */
+        display: none;
+    }
+
+    /* CỘT 2: KHỐI BANNER */
+    .banner-column {
+        flex-grow: 1; /* Cho phép banner chiếm hết không gian còn lại */
+        width: auto;
+        min-width: 0; /* Cho phép co lại */
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .big-banner {
+        width: 100%;
+        display: block;
+    }
+
+        .big-banner img {
+            width: 100%;
+            height: 100%; /* Đảm bảo hình ảnh đầy đủ chiều cao */
+            min-height: 250px; /* Chiều cao tối thiểu cho banner chính */
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+    /* --- CSS CHO KHỐI SẢN PHẨM NỔI BẬT --- */
+
+    .product-list-container {
+        max-width: 1450px;
+        margin: 20px auto;
+        padding: 0 15px;
+    }
+
+    .product-list-title {
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--danger-red);
+        text-align: center;
+        margin-bottom: 30px;
+        text-transform: uppercase;
+        border-bottom: 3px solid var(--danger-red);
+        padding-bottom: 10px;
+        letter-spacing: 1px;
+    }
+
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 20px; /* Tăng khoảng cách */
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .product-item {
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        overflow: hidden;
+        text-align: center;
+        transition: box-shadow 0.3s, transform 0.3s;
+        background: #fff;
+        position: relative;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        padding-bottom: 10px; /* Thêm padding dưới cùng */
+    }
+
+        .product-item:hover {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .product-item a {
+            padding: 0; /* Xóa padding không cần thiết */
+        }
+
+        .product-item img {
+            width: 90%; /* Thu nhỏ ảnh một chút */
+            max-width: 180px;
+            height: 160px;
+            object-fit: contain;
+            border-bottom: none;
+            margin: 15px auto 10px auto;
+            padding: 0;
+        }
+
+        .product-item .product-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+            height: 40px;
+            overflow: hidden;
+            margin-bottom: 8px;
+            padding: 0 10px;
+        }
+
+        .product-item .product-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--danger-red);
+            margin-top: 5px;
+            display: block;
+        }
+
+        .product-item .product-old-price {
+            font-size: 14px;
+            color: #999;
+            text-decoration: line-through;
+            margin-bottom: 8px;
+        }
+
+        .product-item .product-sale-off {
+            position: absolute;
+            top: 10px;
+            left: 10px; /* Đổi vị trí sang góc trên bên trái */
+            background-color: var(--danger-red); /* Đổi màu nền đỏ */
+            color: white;
+            padding: 5px 10px;
+            border-radius: 8px 0 8px 0; /* Bo góc độc đáo */
+            font-weight: bold;
+            font-size: 13px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+
+    /* --- RESPONSIVE CHO SẢN PHẨM --- */
+    @@media (max-width: 1200px) {
+        .product-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .banner-column {
+            width: calc(100% - 245px); /* Cân chỉnh lại width cho banner */
+        }
+    }
+
+    @@media (max-width: 992px) {
+        .product-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .top-content-wrapper {
+            flex-direction: column; /* Xếp dọc trên tablet/mobile */
+        }
+
+        .categories-column, .banner-column {
+            width: 100%;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .product-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .product-list-title {
+            font-size: 20px;
+        }
+    }
+    /* CSS MỚI CHO KHỐI SEARCH TREND (DARK MODE) */
+    .search-trend-dark {
+        background-color: #202020; /* Nền tối */
+        padding: 20px 0;
+        border-top: 1px solid #333;
+        color: #fff; /* Chữ trắng mặc định */
+    }
+
+    .bottom-search-dark {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+    }
+
+    .bottom-search__title-dark {
+        font-size: 20px;
+        font-weight: bold;
+        color: #f7931e; /* Màu cam/vàng nổi bật cho tiêu đề (hoặc màu xanh lá như logo) */
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+    }
+
+        .bottom-search__title-dark::before {
+            content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23f7931e" width="24px" height="24px"><path d="M0 0h24v24H0z" fill="none"/><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.41-7-7.93 0-3.13 1.95-5.83 4.6-7.14V7.5c0 .28.22.5.5.5h1c.28 0 .5-.22.5-.5v-3.7C10.05 3.39 10.97 3 12 3s1.95.39 2.4 1.13v3.7c0 .28.22.5.5.5h1c.28 0 .5-.22.5-.5V4.6c2.65 1.31 4.6 4 4.6 7.14 0 4.52-3.05 7.44-7 7.93z"/></svg>'); /* Icon nhỏ (ví dụ: lửa, hoặc logo nhỏ) */
+            margin-right: 10px;
+            transform: translateY(2px); /* Căn chỉnh icon */
+        }
+
+
+    .search-keywords {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        /* Sử dụng Flexbox để dàn trải các thẻ */
+        display: flex;
+        flex-wrap: wrap; /* Cho phép xuống dòng */
+        gap: 8px; /* Khoảng cách giữa các thẻ */
+    }
+
+        .search-keywords li {
+            list-style: none;
+            margin: 0;
+        }
+
+        .search-keywords a {
+            display: inline-block;
+            color: #ccc; /* Màu chữ nhạt */
+            text-decoration: none;
+            font-size: 14px;
+            padding: 5px 12px;
+            border-radius: 15px; /* Bo tròn các góc */
+            border: 1px solid #444; /* Viền nhẹ */
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+        }
+
+            .search-keywords a:hover {
+                background-color: #444; /* Đổi màu nền khi hover */
+                color: #fff; /* Chữ trắng hơn khi hover */
+                border-color: #666;
+            }
+
+    /* Đảm bảo không có padding thừa */
+    .bottom-search__container p {
+        display: none;
+    }
+</style>
+
+<div class="top-content-wrapper">
+
+    @* --- KHỐI DANH MỤC SẢN PHẨM (MENU DỌC) --- *@
+    <div class="categories-column">
+        <p class="categories-title">
+            <i class="bi bi-list-ul me-2"></i> DANH MỤC SẢN PHẨM
+        </p>
+        <div class="main-menu-categories">
+            <ul class="list-cates">
+                @foreach (var cate in danhMucData)
+                {
+                    <li class="cate-item">
+                        <a href="@Url.Action("DanhMuc", "Home", new { id = cate.Item1 })">
+                            @* Giả định icon được lấy theo tên danh mục (Item3) *@
+                            <img src="https://img.icons8.com/color/48/000000/@(cate.Item3).png"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/20x20/eee/333?text=DM'"
+                                 alt="@cate.Item2" />
+                            @cate.Item2
+                        </a>
+                    </li>
+                }
+            </ul>
+        </div>
+    </div>
+
+    @* --- KHỐI BANNER CHÍNH --- *@
+    <div class="banner-column">
+        <div class="big-banner" data-gtm-vis-first-on-screen2727266_731="11938341" data-gtm-vis-total-visible-time2727266_731="100" data-gtm-vis-has-fired2727266_731="1">
+            <a aria-label="slide" data-cate="0" data-place="7795" href="#">
+                <img width="1185" height="260" src="https://cdnv2.tgdd.vn/mwg-static/dmx/Banner/f3/21/f321eb4d26cce1ba6d8b69f0a0ecec8d.jpg" alt="Banner Big Campaign Trang chủ">
+            </a>
+        </div>
+    </div>
+</div>
+
+<hr style="max-width: 1450px; margin: 20px auto; border-color: #eee;" />
+
+<div class="product-list-container">
+    <h2 class="product-list-title">⚡ SẢN PHẨM KHUYẾN MÃI HẤP DẪN ⚡</h2>
+
+    @if (sanPhamNoiBat.Any())
+    {
+        <div class="product-grid">
+            @foreach (var item in sanPhamNoiBat)
+            {
+                <div class="product-item">
+                    <a href="@Url.Action("ChiTietSanPham", "SanPham", new { id = item.MaSanPham })">
+
+                        @* LOGIC TÍNH % GIẢM GIÁ TỪ CSDL *@
+                        @if (item.GiaGoc.HasValue && item.GiaGoc > item.GiaBan)
+                        {
+                            // Tính toán % giảm giá an toàn
+                            decimal giaGocValue = item.GiaGoc.Value;
+                            decimal giaBanValue = item.GiaBan ?? 0;
+                            decimal tiLeGiam = 0;
+                            if (giaGocValue > 0)
+                            {
+                                tiLeGiam = Math.Round((giaGocValue - giaBanValue) / giaGocValue * 100);
+                            }
+
+                            <span class="product-sale-off">Giảm @tiLeGiam%</span>
+                        }
+
+                        @* Hiển thị Ảnh sản phẩm *@
+                        <img src="@item.HinhAnh"
+                             onerror="this.onerror=null;this.src='https://placehold.co/180x160/ddd/555?text=Sản+Phẩm';"
+                             alt="@item.TenSanPham" />
+
+                        <p class="product-name">@item.TenSanPham</p>
+
+                        @* Hiển thị Giá Gốc (nếu có khuyến mãi) *@
+                        @if (item.GiaGoc.HasValue && item.GiaGoc > item.GiaBan)
+                        {
+                            <p class="product-old-price">@string.Format("{0:N0}₫", item.GiaGoc)</p>
+                        }
+
+                        @* Hiển thị Giá Bán (Giá Khuyến mãi) *@
+                        <p class="product-price">@string.Format("{0:N0}₫", item.GiaBan)</p>
+                    </a>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <p style="text-align: center; color: #777;">Hiện tại không có sản phẩm khuyến mãi nào.</p>
+    }
+</div>
+<section class="search-trend-dark">
+    <div class="bottom-search-dark">
+        <p class="bottom-search__title-dark">Mọi người cũng tìm kiếm</p>
+
+        <div class="bottom-search__container">
+            <ul class="search-keywords">
+                <li><a href="https://www.dienmayxanh.com/may-hut-mui-hafele" target="_blank" rel="noopener">hút mùi hafele</a></li>
+                <li><a href="https://www.dienmayxanh.com/bep-tu-chefs" target="_blank" rel="noopener">bếp từ Chefs</a></li>
+                <li><a href="https://www.dienmayxanh.com/noi-com-dien-tiger" target="_blank" rel="noopener">nồi cơm điện Tiger</a></li>
+                <li><a href="https://www.dienmayxanh.com/may-cao-rau-enchen" target="_blank" rel="noopener">máy cạo râu Enchen</a></li>
+                <li><a href="https://www.dienmayxanh.com/mu-bao-hiem" target="_blank" rel="noopener">mũ bảo hiểm</a></li>
+                <li><a href="https://www.dienmayxanh.com/dieu-hoa-tcl" target="_blank" rel="noopener">điều hòa TCL</a></li>
+                <li><a href="https://www.thegioididong.com/dtdd-apple-iphone-15-series" target="_blank" rel="noopener">iPhone 15</a></li>
+                <li><a href="https://www.dienmayxanh.com/chao-chong-dinh-elmich" target="_blank" rel="noopener">chảo chống dính Elmich</a></li>
+                <li><a href="https://www.dienmayxanh.com/may-massage-toan-than" target="_blank" rel="noopener">máy massage</a></li>
+                <li><a href="https://www.dienmayxanh.com/robot-hut-bui/robot-hut-bui-lau-nha-ecovacs-deebot-x5-pro-omni" target="_blank" rel="noopener"><span data-sheets-root="1">X5 Pro Omni</span></a></li>
+                <li><a href="https://www.dienmayxanh.com/dieu-hoa-samsung" target="_blank" rel="noopener">điều hòa Samsung</a></li>
+                <li><a href="https://www.dienmayxanh.com/may-loc-nuoc-korihome" target="_blank" rel="noopener">máy lọc nước Korihome</a></li>
+                <li><a href="https://www.dienmayxanh.com/may-loc-nuoc/ion-kiem-kangen-leveluk-k8-8-tam-dien-cuc" target="_blank" rel="noopener">Kangen K8</a></li>
+                <li><a href="https://www.dienmayxanh.com/may-cat-toc" target="_blank" rel="noopener">tông đơ cắt tóc</a></li>
+                <li><a href="https://www.dienmayxanh.com/dieu-hoa-hisense" target="_blank" rel="noopener">điều hoà Hisense</a></li>
+                <li><a href="https://www.dienmayxanh.com/may-chay-bo">Máy chạy bộ</a></li>
+                <li><a href="https://www.thegioididong.com/laptop-apple-macbook-air-m4-series">MacBook Air M4</a></li>
+                <li><a href="https://www.dienmayxanh.com/noi-fivestar" target="_blank" rel="noopener">nồi Fivestar</a></li>
+                <li><a href="https://www.dienmayxanh.com/chao-chong-dinh-tefal" target="_blank" rel="noopener">chảo Tefal</a></li>
+                <li><a href="https://www.dienmayxanh.com/noi-chien-khong-dau-tefal" target="_blank" rel="noopener">nồi chiên không dầu Tefal</a></li>
+                <li><a href="https://www.dienmayxanh.com/dieu-hoa-nagakawa" target="_blank" rel="noopener">điều hòa Nagakawa</a></li>
+                <li><a href="https://www.dienmayxanh.com/bep-tu-kaff" target="_blank" rel="noopener">bếp Kaff</a></li>
+                <li><a href="https://www.dienmayxanh.com/tivi-coocaa">Tivi coocaa</a></li>
+                <li><a href="https://www.thegioididong.com/dtdd-apple-iphone-16-series">iPhone 16</a></li>
+                <li><a href="https://www.thegioididong.com/dtdd/iphone-16-pro">iPhone 16 Pro</a></li>
+                <li><a href="https://www.thegioididong.com/dtdd/iphone-16-pro-max">iPhone 16 Pro Max</a></li>
+                <li><a href="https://www.dienmayxanh.com/xe-dap" target="_blank" rel="noopener">xe đạp</a></li>
+                <li><a href="https://www.thegioididong.com/dtdd/iphone-16">iPhone 16 128gb</a></li>
+                <li><a href="https://www.thegioididong.com/laptop-apple-macbook" target="_blank" rel="noopener">macbook</a></li>
+                <li><a href="https://www.thegioididong.com/laptop-apple-macbook-pro-m4-series">macbook pro m4</a></li>
+                <li><a href="https://www.thegioididong.com/dtdd/samsung-galaxy-s25-ultra"><span data-sheets-root="1">samsung galaxy s25 ultra</span></a></li>
+                <li><a href="https://www.thegioididong.com/dtdd-apple-iphone-17-series"><span data-sheets-root="1">iPhone 17</span></a></li>
+                <li><a href="https://www.thegioididong.com/dtdd/iphone-17-pro"><span data-sheets-root="1">iPhone 17 Pro</span></a></li>
+                <li><a href="https://www.thegioididong.com/dtdd/iphone-17-pro-max"><span data-sheets-root="1">iPhone 17 Pro Max</span></a></li>
+                <li><a href="https://www.thegioididong.com/dtdd-apple-iphone-air"><span data-sheets-root="1">iPhone Air</span></a></li>
+                <li><a href="https://www.dienmayxanh.com/tivi-xiaomi" target="_blank" rel="noopener"><span data-sheets-root="1">tivi Xiaomi</span></a></li>
+                <li><a href="https://www.dienmayxanh.com/may-nuoc-nong" target="_blank" rel="noopener"><span data-sheets-root="1">máy nước nóng</span></a></li>
+                <li><a href="https://www.dienmayxanh.com/may-bom-nuoc" target="_blank" rel="noopener" data-cke-saved-href="https://www.dienmayxanh.com/may-bom-nuoc">máy bơm nước</a></li>
+            </ul>
+        </div>
+    </div>
+</section>

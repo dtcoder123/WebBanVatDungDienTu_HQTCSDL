@@ -1,0 +1,106 @@
+﻿@model WebDoAnHQTCSDL.Models.DonHang
+@{
+    ViewBag.Title = "Xử Lý Đơn Hàng #" + Model.MaDonHang;
+    Layout = "~/Views/Shared/_LayoutPageNhanVien.cshtml";
+}
+
+<h2 class="mb-4">Chi Tiết Đơn Hàng #@Model.MaDonHang</h2>
+<p>
+    <a href="@Url.Action("QuanLyTatCaDonHang", "NhanVien")" class="btn btn-outline-secondary">
+        &lt; Quay lại Danh sách
+    </a>
+</p>
+<hr />
+
+@if (TempData["ThongBaoThanhCong"] != null)
+{
+    <div class="alert alert-success">@TempData["ThongBaoThanhCong"]</div>
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                THÔNG TIN KHÁCH HÀNG
+            </div>
+            <div class="card-body">
+                <dl class="dl-horizontal">
+                    <dt>Ngày Đặt:</dt>
+                    <dd>@(Model.NgayDat.HasValue ? Model.NgayDat.Value.ToString("dd/MM/yyyy HH:mm") : "N/A")</dd>
+                    <dt>Khách Hàng:</dt>
+                    <dd>@(Model.KhachHang != null ? Model.KhachHang.HoTen : "Khách vãng lai")</dd>
+                    <dt>Số ĐT:</dt>
+                    <dd>@(Model.KhachHang != null ? Model.KhachHang.DienThoai : Model.DienThoaiNguoiNhan)</dd>
+                    <dt>Địa Chỉ Giao:</dt>
+                    <dd>@Model.DiaChiGiao</dd>
+                    <dt>Ghi Chú:</dt>
+                    <dd>@(string.IsNullOrEmpty(Model.GhiChu) ? "Không có" : Model.GhiChu)</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header bg-warning">
+                CẬP NHẬT TRẠNG THÁI
+            </div>
+            <div class="card-body">
+                <h4 class="text-danger mb-3">
+                    Hiện tại: @ViewBag.TrangThaiDonHang
+                </h4>
+
+                @using (Html.BeginForm("CapNhatTrangThai", "NhanVien", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.Hidden("maDH", Model.MaDonHang)
+
+                    <div class="form-group">
+                        <label class="fw-bold">Chọn trạng thái mới:</label>
+                        <select name="trangThaiMoi" class="form-select mt-2">
+                            <option value="1" @(Model.TrangThaiDonHang == 1 ? "selected" : "")>1 - Đã xác nhận (Chuẩn bị hàng)</option>
+                            <option value="2" @(Model.TrangThaiDonHang == 2 ? "selected" : "")>2 - Đang giao hàng (Shipper lấy)</option>
+                            <option value="3" @(Model.TrangThaiDonHang == 3 ? "selected" : "")>3 - Giao thành công</option>
+                            <option value="4" @(Model.TrangThaiDonHang == 4 ? "selected" : "")>4 - Hủy đơn</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-success mt-3 w-100">
+                        <i class="bi bi-check-lg"></i> Lưu Thay Đổi
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3>Danh sách sản phẩm</h3>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Mã SP</th>
+            <th>Tên Sản Phẩm</th>
+            <th>Số Lượng</th>
+            <th>Đơn Giá</th>
+            <th>Thành Tiền</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.ChiTietDonHang)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.MaSanPham)</td>
+                <td>@(item.SanPham != null ? item.SanPham.TenSanPham : "SP đã bị xóa")</td>
+                <td>@Html.DisplayFor(modelItem => item.SoLuong)</td>
+                <td>@string.Format("{0:N0}", item.DonGia)</td>
+                <td>@string.Format("{0:N0}", item.ThanhTien)</td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr class="table-active">
+            <td colspan="4" class="text-end"><strong>TỔNG THANH TOÁN:</strong></td>
+            <td class="text-danger fw-bold">@string.Format("{0:N0}", Model.TongTien) VNĐ</td>
+        </tr>
+    </tfoot>
+</table>

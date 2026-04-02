@@ -1,0 +1,73 @@
+﻿@model WebDoAnHQTCSDL.Models.DonHang
+
+@{
+    ViewBag.Title = "Chi Tiết Đơn Hàng #" + Model.MaDonHang;
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+}
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-2">
+        <h3 class="text-primary"><i class="fas fa-file-invoice me-2"></i>Chi tiết đơn hàng #@Model.MaDonHang</h3>
+        <a href="@Url.Action("LichSuDonHang", "Profile")" class="btn btn-outline-secondary"><i class="fas fa-arrow-left me-1"></i>Quay lại</a>
+    </div>
+
+    <div class="row">
+        <!-- Thông tin người nhận -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-header bg-light fw-bold">Thông tin nhận hàng</div>
+                <div class="card-body">
+                    <p class="mb-2"><i class="fas fa-user me-2 text-secondary"></i> <strong>@Model.KhachHang.HoTen</strong></p>
+                    <p class="mb-2"><i class="fas fa-phone me-2 text-secondary"></i> @Model.KhachHang.DienThoai</p>
+                    <p class="mb-2"><i class="fas fa-map-marker-alt me-2 text-secondary"></i> @Model.DiaChiGiao</p>
+                    <p class="mb-0 text-muted fst-italic"><i class="fas fa-note-sticky me-2"></i> Ghi chú: @(string.IsNullOrEmpty(Model.GhiChu) ? "Không có" : Model.GhiChu)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Danh sách sản phẩm -->
+        <div class="col-md-8 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-light fw-bold">Danh sách sản phẩm</div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-borderless mb-0">
+                            <thead class="border-bottom">
+                                <tr>
+                                    <th class="ps-4">Sản phẩm</th>
+                                    <th class="text-center">Số lượng</th>
+                                    <th class="text-end">Đơn giá</th>
+                                    <th class="text-end pe-4">Thành tiền</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var ct in Model.ChiTietDonHang)
+                                {
+                                    <tr class="border-bottom">
+                                        <td class="ps-4">
+                                            <div class="d-flex align-items-center">
+                                                <img src="@ct.SanPham.HinhAnh" alt="@ct.SanPham.TenSanPham" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;" class="me-3 border">
+                                                <div>
+                                                    <h6 class="mb-0 text-dark">@ct.SanPham.TenSanPham</h6>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="text-center align-middle">x @ct.SoLuong</td>
+                                        <td class="text-end align-middle">@string.Format("{0:N0} đ", ct.DonGia)</td>
+                                        <td class="text-end align-middle fw-bold pe-4">@string.Format("{0:N0} đ", ct.ThanhTien)</td>
+                                    </tr>
+                                }
+                            </tbody>
+                            <tfoot class="bg-light">
+                                <tr>
+                                    <td colspan="3" class="text-end fw-bold pt-3">Tổng cộng:</td>
+                                    <td class="text-end fw-bold text-danger fs-5 pt-3 pe-4">@string.Format("{0:N0} đ", Model.TongTien)</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

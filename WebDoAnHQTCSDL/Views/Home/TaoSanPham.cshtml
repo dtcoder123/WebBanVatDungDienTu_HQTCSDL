@@ -1,0 +1,202 @@
+﻿@model WebDoAnHQTCSDL.Models.SanPham
+
+@{
+    ViewBag.Title = "Thêm Sản Phẩm";
+    Layout = "~/Views/Shared/_LayoutPageAdmin.cshtml";
+}
+
+<style>
+    /* CSS bổ sung cho trang này để làm đẹp form */
+    .card-header-custom {
+        background-color: #288ad6; /* Primary blue */
+        color: white;
+        border-bottom: none;
+    }
+
+    .form-label {
+        color: #343a40;
+        font-weight: 600 !important; /* Đậm hơn */
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-control, .form-select {
+        border-radius: 6px;
+        font-size: 1rem;
+        padding: 0.75rem 1rem;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-group-text-custom {
+        background-color: #e0f2ff; /* Light blue background for icon */
+        border: 1px solid #ced4da;
+        border-right: none;
+        color: #288ad6;
+        padding: 0.75rem 1rem;
+    }
+
+    .card-nested {
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        padding: 15px;
+        background-color: #f8f9fa; /* Màu nền nhẹ cho các nhóm */
+        margin-bottom: 20px;
+    }
+
+    .checkbox-group label {
+        margin-right: 15px;
+        cursor: pointer;
+    }
+
+    .form-check-input {
+        width: 1.25em;
+        height: 1.25em;
+        margin-top: 0.25em;
+        border: 2px solid #288ad6;
+        transition: background-color 0.2s;
+    }
+</style>
+
+<div class="container mt-4">
+    <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-header card-header-custom text-center py-4 rounded-top-3">
+            <h2 class="mb-0 fw-bold"><i class="bi bi-box-seam"></i> THÊM SẢN PHẨM MỚI</h2>
+            <p class="mb-0 mt-1">Vui lòng điền đầy đủ thông tin chi tiết cho sản phẩm.</p>
+        </div>
+
+        @using (Html.BeginForm("TaoSanPham", "Home", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            <div class="card-body p-5">
+                <div class="row g-4">
+
+                    <div class="col-12">
+                        <h4 class="text-primary mb-3"><i class="bi bi-info-circle-fill"></i> Thông tin cơ bản</h4>
+                        <div class="card-nested">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Tên Sản Phẩm</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-group-text-custom"><i class="bi bi-tag-fill"></i></span>
+                                        @Html.TextBoxFor(m => m.TenSanPham, new { @class = "form-control form-control-lg border-primary" })
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label class="form-label">Giá Bán (VNĐ)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-group-text-custom"><i class="bi bi-currency-dollar"></i></span>
+                                        @Html.TextBoxFor(m => m.GiaBan, new { @class = "form-control form-control-lg border-primary", type = "number", step = "1000", placeholder = "0" })
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label class="form-label">Giá Gốc (VNĐ)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-group-text-custom"><i class="bi bi-cash-stack"></i></span>
+                                        @Html.TextBoxFor(m => m.GiaGoc, new { @class = "form-control form-control-lg border-primary", type = "number", step = "1000", placeholder = "0" })
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label"><i class="bi bi-list-nested"></i> Danh Mục</label>
+                                    @Html.DropDownListFor(m => m.MaDanhMuc,
+                                        new SelectList(ViewBag.Categories, "MaDanhMuc", "TenDanhMuc"),
+                                        "-- Chọn danh mục --",
+                                        new { @class = "form-select form-select-lg border-primary" })
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label"><i class="bi bi-star-fill"></i> Thương Hiệu</label>
+                                    @Html.DropDownListFor(m => m.MaThuongHieu,
+                                        new SelectList(ViewBag.Brands, "MaThuongHieu", "TenThuongHieu"),
+                                        "-- Chọn thương hiệu --",
+                                        new { @class = "form-select form-select-lg border-primary" })
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label">Số Lượng Tồn</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-group-text-custom"><i class="bi bi-box"></i></span>
+                                        @Html.TextBoxFor(m => m.SoLuongTon, new { @class = "form-control form-control-lg border-primary", type = "number" })
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label">Bảo Hành (Tháng)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-group-text-custom"><i class="bi bi-tools"></i></span>
+                                        @Html.TextBoxFor(m => m.BaoHanh, new { @class = "form-control form-control-lg border-primary", type = "number" })
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="form-label">Ngày Cập Nhật</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-group-text-custom"><i class="bi bi-calendar-check"></i></span>
+                                        @Html.TextBoxFor(m => m.NgayCapNhat, new { @class = "form-control form-control-lg border-primary", type = "date" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <h4 class="text-primary mb-3"><i class="bi bi-file-earmark-text-fill"></i> Mô tả & Thông số</h4>
+                        <div class="card-nested">
+                            <div class="row g-3">
+                                <div class="col-md-12">
+                                    <label class="form-label">Mô Tả Chi Tiết</label>
+                                    @Html.TextAreaFor(m => m.MoTa, new { @class = "form-control border-primary", rows = 4, placeholder = "Nhập mô tả sản phẩm (ví dụ: Tính năng, công dụng nổi bật...)" })
+                                </div>
+
+                                <div class="col-md-12">
+                                    <label class="form-label">Thông Số Kỹ Thuật</label>
+                                    @Html.TextAreaFor(m => m.ThongSoKyThuat, new { @class = "form-control border-primary", rows = 4, placeholder = "Nhập thông số kỹ thuật (ví dụ: CPU, RAM, Kích thước, Cân nặng...)" })
+                                </div>
+
+                                <div class="col-md-12">
+                                    <label class="form-label">Hình Ảnh (URL)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text input-group-text-custom"><i class="bi bi-link-45deg"></i></span>
+                                        @Html.TextBoxFor(m => m.HinhAnh, new { @class = "form-control form-control-lg border-primary", placeholder = "https://example.com/image.jpg" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 mt-4">
+                        <h4 class="text-primary mb-3"><i class="bi bi-sliders"></i> Tùy chọn trạng thái</h4>
+                        <div class="d-flex flex-wrap gap-4 checkbox-group">
+
+                            <div class="form-check form-check-inline d-flex align-items-center">
+                                <input type="checkbox" name="SanPhamMoi" id="chkNewProduct" class="form-check-input" />
+                                <label class="form-check-label ms-2" for="chkNewProduct">Sản Phẩm Mới</label>
+                            </div>
+
+                            <div class="form-check form-check-inline d-flex align-items-center">
+                                <input type="checkbox" name="KhuyenMai" id="chkDiscount" class="form-check-input" />
+                                <label class="form-check-label ms-2" for="chkDiscount">Khuyến Mãi/Hot Deal</label>
+                            </div>
+
+                            <div class="form-check form-check-inline d-flex align-items-center">
+                                <input type="checkbox" name="TrangThai" id="chkStatus" class="form-check-input" checked />
+                                <label class="form-check-label ms-2" for="chkStatus">Đang Kinh Doanh (Hoạt Động)</label>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="card-footer text-center py-4 bg-light border-top rounded-bottom-3">
+                <button type="submit" class="btn btn-success btn-lg px-5 shadow-sm">
+                    <i class="bi bi-cloud-upload-fill"></i> LƯU VÀ XUẤT BẢN SẢN PHẨM
+                </button>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,8 @@
+﻿@model List<WebDoAnHQTCSDL.Models.SanPham>
+
+@{
+    ViewBag.Title = ViewBag.TenDanhMuc ?? "Danh mục";
+    Layout = "~/Views/Shared/_LayoutPage.cshtml";
+}
+
+@Html.Partial("Index", Model)
